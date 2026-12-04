@@ -25,7 +25,7 @@ The essay: [10 Things You Should Know About How AI Agents Think, Decide, and Act
 
 ## How to read one
 
-Each map is one self-contained HTML file with no external requests. The links in the table open it in your browser; the files are also in this folder (for example [`openhands/index.html`](./openhands/index.html)) if you would rather download one. The OpenHands map has a "Download .md" button that exports its seat cards and gap report as Markdown, if you'd rather hand it to your own assistant.
+Each map is one HTML file that links the site's shared stylesheet (`design/map.css`) and makes no requests to other sites. The links in the table open it in your browser; the files are also in this folder (for example [`openhands/index.html`](./openhands/index.html)) if you would rather download one. A single downloaded file keeps all its text but loses that stylesheet and falls back to its own built-in style. The OpenHands map has a "Download .md" button that exports its seat cards and gap report as Markdown, if you'd rather hand it to your own assistant.
 
 ## What a map is, and is not
 

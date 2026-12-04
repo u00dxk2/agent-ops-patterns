@@ -10,7 +10,7 @@ The essay: [10 Things You Should Know About How AI Agents Think, Decide, and Act
 
 ## The maps
 
-Each map takes one open-source agent system and lists the recurring judgments it found there, each as a *seat*: the question it answers and who holds it (code, a model, a person, or something outside the project). Each map is one self-contained HTML page that makes no external requests, read at a named commit (two for LangChain, which spans two repositories). How to read one, and what a map is not: [`gallery/`](./gallery/README.md).
+Each map takes one open-source agent system and lists the recurring judgments it found there, each as a *seat*: the question it answers and who holds it (code, a model, a person, or something outside the project). Each map is one HTML page plus the site's shared stylesheet (`design/map.css`), with no requests to other sites, read at a named commit (two for LangChain, which spans two repositories). How to read one, and what a map is not: [`gallery/`](./gallery/README.md).
 
 | Map | Short version | One thing it shows | Seats shown | Read at |
 |---|---|---|---|---|
