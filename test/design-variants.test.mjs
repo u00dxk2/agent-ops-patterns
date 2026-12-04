@@ -236,7 +236,9 @@ th{background:none;border-bottom:2px solid var(--fg)}
     assert.throws(() => buildFrom(html, sig.toString("base64")), /does not decode to a WOFF2 font/, "wrong signature");
     const len = Buffer.from(bytes); len.writeUInt32BE(len.length + 1, 8);
     assert.throws(() => buildFrom(html, len.toString("base64")), /does not decode to a WOFF2 font/, "wrong length field");
-  });  it("LIMIT: the fallback face's numbers are measured once from the font tables; this test does not re-measure them or the shift", () => {
+  });
+
+  it("LIMIT: the fallback face's numbers are measured once from the font tables; this test does not re-measure them or the shift", () => {
     // The shift itself is measured in a browser (layout-shift sources at 390 wide), not here.
     assert.match(build()["card.css"], /size-adjust:91\.12%/);
   });
