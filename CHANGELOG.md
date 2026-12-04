@@ -2,6 +2,14 @@
 
 Changes that matter to anyone who vendors a file from this repo. Each entry names the files to re-pull.
 
+## 2026-11-21
+
+### A canonical tag on every page, a sitemap, and three pattern pages
+
+Every served page has one new tag in its `<head>`: a `<link rel="canonical">` naming its own address on this site. That covers `index.html`, `gallery/index.html`, the twelve `gallery/<slug>/card.html` pages (now written that way by `scripts/render-decides-card.mjs`), the twelve map pages and `gallery/openhands/edition-1/index.html`. No other word on those pages changed in that commit. If you copy a `card.html` or a map page onto another site, re-pull it and decide whether to keep that tag: it points search engines at this site's copy. The card JSON and its contract are unchanged; nothing to re-pull from `gallery/cards/`.
+
+New files: `sitemap.xml` (written by `scripts/build-sitemap.mjs`), the Search Console verification file `google45610b69cae7202a.html`, and three pattern pages, `patterns/fail-soft-detectors.html`, `patterns/shadow-screen-states.html` and `patterns/durability-tiered-write-governance.html`, rendered word for word from their `.md` by `scripts/render-pattern-pages.mjs`. In the same round the front page and the gallery page each got a new `<title>`, and the three pattern `.md` files had a few sentences narrowed; re-pull a pattern `.md` if you vendor one.
+
 ## 2026-11-20
 
 ### The map pages in the new layout
