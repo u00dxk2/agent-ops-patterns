@@ -102,7 +102,7 @@ describe("How-it-decides cards", () => {
     assert.throws(() => renderCard({ ...clone(good), problems: [] }), /card refused/);
   });
 
-  // David, card 6ed94fb0. The search is the fact: "Not reported" claimed that nobody ever had, and one
+  // The search is the fact: "Not reported" claimed that nobody ever had, and one
   // card's own text cites a 2025 pull request comment reporting the same symptom.
   it("a not-filed row says what was done (a tracker search on a date), not that nobody ever reported it", () => {
     const c = clone(load(cardFiles()[0]));

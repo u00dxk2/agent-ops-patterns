@@ -223,7 +223,7 @@ test("LIMIT: an allowlist marker ANYWHERE on the line skips it: a trust statemen
   assert.equal(scanMessage(`{"key":"${key}"}\n`).status, 1);
 });
 
-// SY-1 (c): vendor shapes ported from the fleet scanner (skylark-site 885414a72 / c2ffc4fb3).
+// Vendor shapes ported from the maintainer's private copy of this scanner.
 // Every value is fake and split at its provider prefix.
 const b64u = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const jwt = (payload) => `${b64u({ alg: "HS256", typ: "JWT" })}.${b64u(payload)}.${"sig".repeat(15)}`;

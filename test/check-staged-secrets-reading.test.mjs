@@ -1,7 +1,7 @@
 // The staged READ of scripts/check-staged-secrets.mjs, in real throwaway repos: what git
 // prints for the staged diff decides what the scanner can see, so each case here is a
 // way of making git print no added lines for content that is added. Ported from the
-// fleet scanner (skylark-site c2ffc4fb3, c67f44578), ledger SY-1. Fixture values are
+// maintainer's private copy of this scanner. Fixture values are
 // split at the provider prefix so this file's own text matches no pattern.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -153,8 +153,8 @@ function replacedRepo() {
 
 test("a refs/replace object does not stand in for the staged blob (SY-1 b: --no-replace-objects)", (t) => {
   const r = replacedRepo();
-  // Whether git applies the replace ref to a plain index diff varies by host (the fleet's
-  // ubuntu runner did not, skylark-site c8a9e8f68), so the precondition is REPORTED, not
+  // Whether git applies the replace ref to a plain index diff varies by host (one
+  // ubuntu CI runner did not), so the precondition is REPORTED, not
   // asserted. The scanner must catch the credential either way.
   const plain = git(r, "diff", "--cached");
   t.diagnostic(`host git applies refs/replace to the index diff: ${!plain.includes(TOKEN.slice(4))}`);

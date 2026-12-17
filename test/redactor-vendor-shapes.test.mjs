@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { redactSecretShapes } from "../lib/snippet-redact.mjs";
-import { redactSecretShapes as redactBeforeSy3 } from "./fixtures/snippet-redact-before-sy3.mjs";
+import { redactSecretShapes as redactBeforeSy3 } from "./fixtures/snippet-redact-before-vendor-shapes.mjs";
 
 // SY-3: the two redactors (lib/snippet-redact.mjs, lib/secret_redaction.py) gain the
 // vendor key shapes the commit scanner (scripts/check-staged-secrets.mjs) blocks.
