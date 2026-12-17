@@ -76,7 +76,7 @@ changed (those counts draw `design/plan-c.css`).
 ```sh
 npm test                                                   # node --test; zero dependencies, no install step
 python lib/secret_redaction.py                             # Python self-check, 3.10 floor
-CHECK_LINKS=1 node --test test/skill-references.test.mjs   # network: every URL in the CS329A skill's papers.md and lectures.md must resolve (cog-ops-map's URLs are not checked)
+CHECK_LINKS=1 node --test test/skill-references.test.mjs   # network: every URL in the CS329A skill's papers.md and lectures.md must resolve; a 429 is listed as "could not check" (cog-ops-map's URLs are not checked)
 ```
 
 CI (`.github/workflows/tests.yml`) runs the first on Node 20, 22 and 24, the other two once each, and

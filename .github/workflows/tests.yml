@@ -34,6 +34,7 @@ jobs:
 
   # Every URL the CS329A skill cites must resolve. Its own job, so an arXiv or
   # YouTube outage reds ONE legible line here and never the unit suite above.
+  # A rate-limited URL (429) is listed in the log as "could not check", not failed.
   links:
     runs-on: ubuntu-latest
     steps:

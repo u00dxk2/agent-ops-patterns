@@ -12,7 +12,10 @@
 //      AFTER the acting step, so no earlier instruction can send an agent to it.
 //   2. Network (CHECK_LINKS=1 only — the CI `links` job sets it): every URL in
 //      papers.md and lectures.md answers 2xx/3xx to a GET. Split out so an
-//      arXiv outage reds one legible job, not the unit suite.
+//      arXiv outage reds one legible job, not the unit suite. A 429 (the host
+//      is rate-limiting us) says nothing about the link, so it is listed as
+//      "could not check" and does not fail the job, unless no link at all
+//      could be checked.
 //
 // Where this stops: a 200 proves the URL resolves, not that the page is the
 // paper the row claims. That half was done by hand when papers.md was written
@@ -160,23 +163,71 @@ test("lectures.md lists nine YouTube links", () => {
   assert.equal(new Set(links).size, 9, `expected 9 distinct lecture links, found ${new Set(links).size}`);
 });
 
+// Sort link results into checked, broken and could-not-check. Only a 429 is
+// "could not check"; a timeout, a network error or any other status is broken.
+function sortLinkResults(results) {
+  const out = { ok: [], broken: [], unchecked: [] };
+  for (const { url, status, error } of results) {
+    if (status === 429) out.unchecked.push(`429 ${url}`);
+    else if (status >= 200 && status < 400) out.ok.push(url);
+    else out.broken.push(`${status ?? error ?? "error"} ${url}`);
+  }
+  return out;
+}
+
+function assertLinks({ ok, broken, unchecked }) {
+  assert.deepEqual(broken, [], `unresolved URLs:\n${broken.join("\n")}`);
+  assert.ok(ok.length > 0, `no URL could be checked (${unchecked.length} rate-limited): this run proves nothing`);
+}
+
+test("link results: a 404, a 403, a 500 and a network error are broken, even beside a 429", () => {
+  const good = { url: "https://a.example/", status: 200 };
+  const limited = { url: "https://b.example/", status: 429 };
+  for (const bad of [{ status: 404 }, { status: 403 }, { status: 500 }, { error: "TimeoutError" }]) {
+    const sorted = sortLinkResults([good, limited, { url: "https://c.example/", ...bad }]);
+    assert.deepEqual(sorted.broken, [`${bad.status ?? bad.error} https://c.example/`]);
+    assert.throws(() => assertLinks(sorted), /unresolved URLs/);
+  }
+});
+
+test("link results: a 429 is listed as could-not-check and does not fail a run that checked others", () => {
+  const sorted = sortLinkResults([{ url: "https://a.example/", status: 200 }, { url: "https://b.example/", status: 429 }]);
+  assert.deepEqual(sorted.unchecked, ["429 https://b.example/"]);
+  assert.deepEqual(sorted.broken, []);
+  assertLinks(sorted);
+});
+
+test("link results: a run where every link was rate-limited, or none was read, fails", () => {
+  assert.throws(() => assertLinks(sortLinkResults([{ url: "https://b.example/", status: 429 }])), /no URL could be checked/);
+  assert.throws(() => assertLinks(sortLinkResults([])), /no URL could be checked/);
+});
+
+test("LIMIT: a dead link on a host that rate-limits every run is never caught, only listed", () => {
+  const sorted = sortLinkResults([{ url: "https://a.example/", status: 200 }, { url: "https://b.example/deleted", status: 429 }]);
+  assertLinks(sorted);
+  assert.deepEqual(sorted.unchecked, ["429 https://b.example/deleted"]);
+});
+
 test(
-  "every URL in papers.md and lectures.md resolves (CHECK_LINKS=1)",
+  "every URL in papers.md and lectures.md that can be checked resolves (CHECK_LINKS=1)",
   { skip: process.env.CHECK_LINKS !== "1" ? "set CHECK_LINKS=1 to run the network check" : false },
-  async () => {
+  async (t) => {
     const urls = new Set();
     for (const f of ["papers.md", "lectures.md"]) {
       for (const m of read(path.join(refDir, f)).matchAll(URL_RE)) urls.add(m[0]);
     }
-    const failures = [];
+    const results = [];
     for (const url of urls) {
       try {
         const res = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(20000) });
-        if (!(res.status >= 200 && res.status < 400)) failures.push(`${res.status} ${url}`);
+        results.push({ url, status: res.status });
       } catch (e) {
-        failures.push(`${e?.name ?? "error"} ${url}`);
+        results.push({ url, error: e?.name ?? "error" });
       }
     }
-    assert.deepEqual(failures, [], `unresolved URLs:\n${failures.join("\n")}`);
+    const sorted = sortLinkResults(results);
+    t.diagnostic(`links: ${sorted.ok.length} ok, ${sorted.broken.length} broken, ${sorted.unchecked.length} could not check (rate-limited)`);
+    for (const line of sorted.unchecked) t.diagnostic(`could not check: ${line}`);
+    assertLinks(sorted);
   },
 );
