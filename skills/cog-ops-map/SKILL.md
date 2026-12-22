@@ -161,7 +161,7 @@ Pick the first option that fits, in this order:
    redirect). This is the best home when it applies, because prompts stay in sync with the
    code that runs them.
 2. **Otherwise**: build ONE self-contained HTML file — all CSS and SVG inline, zero external
-   dependencies, opens from disk or a shared drive. Embed the prompt/code excerpts at build
+   dependencies, opens from disk or a shared drive. Embed the prompts and code excerpts at build
    time. Offer to commit it to the repo (don't commit uninvited), and tell the user plainly
    that the file contains the system's internal prompts before they share it beyond the team.
 3. **Fallback**: a markdown doc with the same structure. Least good — no expand/collapse, no
@@ -192,10 +192,9 @@ Pick the first option that fits, in this order:
      unescape `\n`, `` \` ``, `\${`), shows programmatically-assembled prompts as dedented
      source labeled as such, HTML-escapes, and injects into marker-comment-wrapped regions so
      the script is re-runnable. **COMMIT the injector next to the artifact** — name anchors
-     survive line shifts, and the
-     same-commit maintenance contract below is unachievable without this tooling: the only
-     alternative is retyping prompt text by hand, which step 3 forbids. Give it a `--check`
-     mode that re-slices from source and diffs against the artifact, and wire that into a gate
+     survive line shifts, so the injector can be reused after source lines move. Use it to
+     refresh embedded prompts in the same commit as a source change. Never retype prompt text
+     by hand. Give it a `--check` mode that re-slices from source and diffs against the artifact, and wire that into a gate
      the project already runs (its test suite or CI). **A prose maintenance contract is not a
      control.** (Anchor 2026-07-30: a project had deleted its script, two prompts
      changed the same night, and it hand-edited the HTML; one fold was verified stale within hours.)
@@ -268,9 +267,10 @@ Pick the first option that fits, in this order:
   piece of jargon gets a plain gloss or gets cut. Each seat's question should be quotable in
   a business conversation.
 - **Agent-held seats**: when a seat is held by an AI agent (a session with operating docs and
-  memory, not a pinned API call), say honestly that it has no quotable prompt — its standing
-  instructions are the project's docs and accumulated memory — and name the level structure
-  if one exists (e.g. a project agent vs a supervising agent that audits it). Readers will
+  memory, not a pinned API call), its standing instructions can include project docs
+  and accumulated memory. For an `llm` seat, show the traceable pieces in the "Full working
+  prompt" fold, apply the exclusions above, and say what you could not verify. Name the level
+  structure if one exists (e.g. a project agent vs a supervising agent that audits it). Readers will
   ask "where's the AI-that-runs-things on this map?"; answer it on the card.
 
 ## Phase 4 — The gap report
@@ -306,7 +306,7 @@ claims completeness, and the printed statement is the cheapest possible guard.
 "found", search the project's issues and PR descriptions for the MECHANISM, by keyword, not
 the exact phrase you would use (issue search usually does not stem, so a zero needs a positive
 control: a term you know returns hits). A gap the maintainers already know about is still a gap
-on the map, cited to their issue as `REPORTED`. It is not a discovery, and it is not something
+on the map, cited to their issue, with the evidence tag S6 gives it. It is not a discovery, and it is not something
 to report to them again. Do this before you spend effort reproducing anything.
 
 **Route anything security-shaped privately.** On someone else's system, a gap that could be

@@ -8,6 +8,8 @@ Changes that matter to anyone who vendors a file from this repo. Each entry name
 
 In `skills/cog-ops-map/`, re-pull `SKILL.md`, `references/framework.md` and `references/census-brief-template.md` if you vendor them. `SKILL.md` now says only a seat held by a language model carries the "Full working prompt" fold, as the shared schema already did; it no longer tells the agent to use a subagent for the prompt manifest, and it drops references to an instruction that is no longer in the file. `framework.md` names the issue tracker as a place to look for failure history and says its gap tags are separate from the schema's evidence tags. The census brief asks a reader to return the text of any file its tools refused to write. The seats file and the schema are unchanged.
 
+A second pass the same day, in the same three files. `SKILL.md`: an agent-held `llm` seat shows the prompt pieces that can be traced, instead of being described as having no quotable prompt; a gap known upstream takes its evidence tag from schema section S6; the self-contained page is told to embed prompts and code excerpts; and the injector note says why to keep the script. `framework.md`: an empty failure field uses the schema's "none found" wording, which names the search, and gate comments are said to often, not always, name the failure behind the gate. The census brief points to S6 for evidence tags, and says a reply holding security-class text goes to the lead only.
+
 ## 2026-11-21
 
 ### A canonical tag on every page, a sitemap, and three pattern pages

@@ -26,7 +26,7 @@ plus lessons from real runs of the method.
 | Question | The recurring judgment, phrased as a question a non-engineer understands | Quotable in a business conversation |
 | Holder | Exact model id, file path + function, or a named person | From the code, never from memory |
 | Quadrant | machine-rule / machine-ruling / human-rule / human-ruling | Apply the run-twice test honestly |
-| Failure | A real, documented failure of this seat | Search order: gate/validator file headers (every gate encodes the failure that created it, usually dated) → the project's agent instructions/ops docs/retros → the project's issue tracker → commit history. "None documented" is a sanctioned value — never invent one |
+| Failure | A real, documented failure of this seat | Search order: gate/validator file headers (a gate's comments often name the failure that led to it) → the project's agent instructions/ops docs/retros → the project's issue tracker → commit history. `none found: <the search you ran>` is a sanctioned value — never invent one |
 | Validation | What checks the work (tests, gold set, paired reads, human review) — or "nothing" | "Nothing" is a finding, not an embarrassment to hide |
 | Cost | Per-run cost where code/docs state it | Wrong cost figures are themselves a gap class (see below) |
 | Reason-human | For human seats only: which of the four reasons | Missing training-signal capture is the most common gap. For human-RULE seats (runbook executors, recovery procedures) the reason is usually exception handling: the seat exists because the machine path already failed |
