@@ -178,13 +178,13 @@ Pick the first option that fits, in this order:
   its protocol. Add repo links alongside for those who have access. This inline rendering IS
   the point — the named audience is teammates without repo access. **Never render secrets,
   env values, keys, or customer data.** Prompt text and code only.
-- **The FULL working prompt, every AI seat, from the first build** (learned 2026-07-28: the
+- **The FULL working prompt, every `llm` seat, from the first build** (learned 2026-07-28: the
   first edition of one map shipped excerpts only and had to be rebuilt next day — build it right
-  once). Each machine·ruling seat's card ends with a collapsed "Full working prompt" fold
+  once). Each `llm` seat's card, and no other, ends with a collapsed "Full working prompt" fold
   holding EVERY piece that reaches the model — system prompt, user-message template, and
   retry/correction addenda — each labeled with what it is and when it fires, plus a
   `file:line` provenance tag. Extraction method (this is what makes it cheap and faithful):
-  1. Fan out a search subagent to build a manifest of every prompt piece, keyed on its
+  1. Build a manifest of every prompt piece, keyed on its
      **exported const/function NAME** (file, name, kind, assembly order, shared-piece notes —
      one prompt reused by two seats gets sliced once and noted).
   2. Write an injector script that slices the source **by name anchor, never by line range**,
@@ -192,22 +192,21 @@ Pick the first option that fits, in this order:
      unescape `\n`, `` \` ``, `\${`), shows programmatically-assembled prompts as dedented
      source labeled as such, HTML-escapes, and injects into marker-comment-wrapped regions so
      the script is re-runnable. **COMMIT the injector next to the artifact** — name anchors
-     survive edits, which removes the reason line-ranged scripts had to be thrown away, and the
+     survive line shifts, and the
      same-commit maintenance contract below is unachievable without this tooling: the only
      alternative is retyping prompt text by hand, which step 3 forbids. Give it a `--check`
      mode that re-slices from source and diffs against the artifact, and wire that into a gate
      the project already runs (its test suite or CI). **A prose maintenance contract is not a
-     control.** (Anchor 2026-07-30: a project obeyed "delete the script," two prompts changed
-     the same night, and it hand-edited the HTML *without noticing it was doing the forbidden
-     thing* — one fold was verified stale within hours.)
+     control.** (Anchor 2026-07-30: a project had deleted its script, two prompts
+     changed the same night, and it hand-edited the HTML; one fold was verified stale within hours.)
      **Write injections with a replacer FUNCTION, never a replacement string** — prompt text
      routinely contains `$`, and `String.replace` treats `$` sequences in a replacement string as patterns (`$3,000` is capture-group 3 when the pattern has three groups) and can
      **silently truncate the fold** (observed: −450 chars, caught only because a `--check` run
      was non-idempotent). Same family as the "never `printf` text containing `%`" warning.
      **The injector MUST assert that no fold is zero-length, and that assertion belongs in the
      injector, not in review.** (2026-07-31: a map shipped with all 24 "Full working prompt"
-     folds containing **zero bytes** — markers authored, injector never committed per the old
-     instruction, so nothing ever filled them. It looked complete to its author *and to review*;
+     folds containing **zero bytes** — markers authored, injector never committed, so
+     nothing ever filled them. It looked complete to its author *and to review*;
      the named audience would have opened 24 empty boxes. **Drift is the failure mode of a map
      that once worked; emptiness is the failure mode of one that never did — and only the second
      survives a careful author.**)

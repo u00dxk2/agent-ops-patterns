@@ -2,6 +2,12 @@
 
 Changes that matter to anyone who vendors a file from this repo. Each entry names the files to re-pull.
 
+## 2026-12-21
+
+### cog-ops-map skill: wording fixes
+
+In `skills/cog-ops-map/`, re-pull `SKILL.md`, `references/framework.md` and `references/census-brief-template.md` if you vendor them. `SKILL.md` now says only a seat held by a language model carries the "Full working prompt" fold, as the shared schema already did; it no longer tells the agent to use a subagent for the prompt manifest, and it drops references to an instruction that is no longer in the file. `framework.md` names the issue tracker as a place to look for failure history and says its gap tags are separate from the schema's evidence tags. The census brief asks a reader to return the text of any file its tools refused to write. The seats file and the schema are unchanged.
+
 ## 2026-11-21
 
 ### A canonical tag on every page, a sitemap, and three pattern pages

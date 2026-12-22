@@ -116,4 +116,5 @@ merge can read them by section:
 - `<map folder>/holder-by-setting-part<PART>.json` as `{ "entries": [], "considered": [], "families": [] }`.
 
 Reply with only: both paths; the seat count by quadrant × holder kind; the S11 count (entries,
-families); your three most important gap candidates, one line each.
+families); your three most important gap candidates, one line each; and the full
+text of any file your tools refused to write, so the lead can save it.
