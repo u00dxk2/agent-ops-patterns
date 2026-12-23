@@ -42,6 +42,7 @@ Edit the source, then run the generator. Each has a check that `npm test` (or th
 | Output | Generator | Source | Check |
 |---|---|---|---|
 | `gallery/<slug>/card.html` | `node scripts/render-decides-card.mjs gallery/cards/<slug>.json gallery/<slug>/card.html` | the card JSON | `test/decides-card.test.mjs`; the script takes `--check` |
+| `gallery/findings.html` | `node scripts/render-findings-page.mjs` | `gallery/findings.md` | `test/findings-page.test.mjs`; `--check` |
 | `patterns/<slug>.html` (the slugs in `PAGES` in the script) | `node scripts/render-pattern-pages.mjs` | `patterns/<slug>.md` | `test/pattern-pages.test.mjs`; `--check` |
 | `design/plan-c.css`, `gallery.css`, `card.css`, `map.css` | `node scripts/build-design-variants.mjs` | the script, the base64 font, and the seat counts `index.html` prints (they feed `plan-c.css`) | `test/design-variants.test.mjs`; `--check` |
 | `sitemap.xml` | `node scripts/build-sitemap.mjs` | the tracked `.html` files minus `NOT_PAGES` and `EXCLUDED`, dated from git history | `test/site-floor.test.mjs` checks shape, URL set and that dates are valid; `--check` compares the dates, in a full clone only (CI's test job clones at depth 1) |

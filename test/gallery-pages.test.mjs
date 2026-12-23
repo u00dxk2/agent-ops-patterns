@@ -341,18 +341,20 @@ describe("gallery pages on GitHub Pages", () => {
   });
 
   // Pages serves gallery/findings.md as raw text (.nojekyll), so the two entry pages
-  // link the GitHub-rendered copy. The link sits above the first map card so a reader
+  // link the page generated from it, gallery/findings.html. The link sits above the first map card so a reader
   // arriving from the essay sees it without scrolling through the map list.
-  const FINDINGS_URL = "https://github.com/u00dxk2/agent-ops-patterns/blob/main/gallery/findings.md";
+  const FINDINGS_URL = { "index.html": "./gallery/findings.html", "gallery/index.html": "./findings.html" };
   // Position of the exact "How we know" anchor to `url`, or -1. A string match on the
   // page source, shared by the check and its LIMIT test.
-  const findingsLinkAt = (html, url = FINDINGS_URL) => html.indexOf(`<a href="${url}">How we know</a>`);
+  const findingsLinkAt = (html, url) => html.indexOf(`<a href="${url}">How we know</a>`);
 
   it("the front page and the gallery page link the findings page above the first map card", () => {
     for (const rel of ["index.html", "gallery/index.html"]) {
       const html = uncommented(read(rel));
-      const link = findingsLinkAt(html);
-      assert.ok(link !== -1, `${rel} links "How we know" to ${FINDINGS_URL}`);
+      const link = findingsLinkAt(html, FINDINGS_URL[rel]);
+      assert.ok(link !== -1, `${rel} links "How we know" to ${FINDINGS_URL[rel]}`);
+      assert.equal(servedFile(rel, FINDINGS_URL[rel]), "gallery/findings.html");
+      assert.ok(servable("gallery/findings.html"), "the findings page is on disk");
       const firstCard = html.indexOf('<div class="map">');
       assert.ok(firstCard !== -1, `${rel} has map cards`);
       assert.ok(link < firstCard, `${rel}: the findings link comes before the first map card`);
@@ -371,12 +373,13 @@ describe("gallery pages on GitHub Pages", () => {
     }
   });
 
-  it("LIMIT: the findings link check is an exact string match on the page source: an added attribute or reworded text fails it, and whether the target exists is not checked", () => {
-    assert.equal(findingsLinkAt(`<p><a class="x" href="${FINDINGS_URL}">How we know</a></p>`), -1, "an extra attribute fails");
-    assert.equal(findingsLinkAt(`<p><a href="${FINDINGS_URL}">how we know</a></p>`), -1, "reworded text fails");
-    // Any URL is accepted as written: nothing here asks github.com whether it serves the
-    // file. The live read after a push is the check on the target.
-    const missing = "https://github.com/u00dxk2/agent-ops-patterns/blob/main/gallery/no-such-file.md";
+  it("LIMIT: the findings link check is an exact string match on the page source: an added attribute or reworded text fails it, and the match itself does not check the target", () => {
+    const url = FINDINGS_URL["index.html"];
+    assert.equal(findingsLinkAt(`<p><a class="x" href="${url}">How we know</a></p>`, url), -1, "an extra attribute fails");
+    assert.equal(findingsLinkAt(`<p><a href="${url}">how we know</a></p>`, url), -1, "reworded text fails");
+    // Any URL is accepted as written. The test above checks the real target on disk; the live
+    // read after a push is the check that Pages serves it.
+    const missing = "./gallery/no-such-file.html";
     assert.notEqual(findingsLinkAt(`<p><a href="${missing}">How we know</a></p>`, missing), -1, "a missing target is not detected");
   });
 

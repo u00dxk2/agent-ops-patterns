@@ -20,12 +20,11 @@ Strike an item when it is done and say how. Newest first.
   `marketplace.json` say `0.3.0`; `package.json` says `0.5.0`. They are separate version lines, and no
   test ties them. Decide whether a skill change bumps the plugin version, then write that rule in
   `AGENTS.md`. Versions left as they are.
-- **2026-12-03 · `docs/SCREENS.md`: the findings page HOLD has no current re-check date.** Its
-  re-check date (2026-11-24) passed with `gallery/findings.md` unchanged and no rendered page for it. Set a new date when the
-  rendered findings page is next looked at.
 
 ## Done
 
+- ~~**2026-12-03 · `docs/SCREENS.md`: the findings page HOLD has no current re-check date.**~~ Closed 2026-12-23: a
+  page for it, `gallery/findings.html`, is generated from the `.md`; its live read is tracked in `docs/SCREENS.md`.
 - ~~**2026-12-03 · Before this cleanup, `AGENTS.md` named only the card pages as generated.**~~ `AGENTS.md` gained a
   "Generated files" table and a section on the site; `docs/README.md` added as a folder map.
 - ~~**2026-12-03 · `docs/SCREENS.md` missed the three pattern pages and the verification file.**~~

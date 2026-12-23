@@ -52,7 +52,8 @@ export function linkTarget(href) {
   return REPO + resolved + (hash ? "#" + hash : "");
 }
 
-export function inline(src) {
+// `target` turns a link as written into the address on the page; another page passes its own.
+export function inline(src, target = linkTarget) {
   const codes = [];
   let s = src.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
   if (s.includes("`")) throw new Error("unmatched backtick");
@@ -68,7 +69,7 @@ export function inline(src) {
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*\s][^*]*)\*/g, "<em>$1</em>");
   let out = fmt(s);
-  out = out.replace(/\u0001(\d+)\u0001/g, (_, i) => `<a href="${esc(linkTarget(links[i][1]))}">${fmt(links[i][0]).replace(/\u0000(\d+)\u0000/g, (_, j) => `<code>${esc(codes[j])}</code>`)}</a>`);
+  out = out.replace(/\u0001(\d+)\u0001/g, (_, i) => `<a href="${esc(target(links[i][1]))}">${fmt(links[i][0]).replace(/\u0000(\d+)\u0000/g, (_, j) => `<code>${esc(codes[j])}</code>`)}</a>`);
   out = out.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[i])}</code>`);
   if (out.includes("*")) throw new Error("unmatched emphasis marker");
   return out;

@@ -19,7 +19,7 @@ A map of this repository for someone opening it cold. The working rules for an a
 | `test/` | `node --test` suites; `test/fixtures/` holds a frozen copy one test compares against |
 | `patterns/` | written protocols (`.md`); three also have a generated `.html` page |
 | `skills/` | three Agent Skills, each a `SKILL.md`; two also have a `references/` folder |
-| `gallery/` | maps of other projects' agent code: `<slug>/index.html` (the map), `<slug>/card.html` (generated from `cards/<slug>.json`), `findings.md` |
+| `gallery/` | maps of other projects' agent code: `<slug>/index.html` (the map), `<slug>/card.html` (generated from `cards/<slug>.json`), `findings.md` and the page generated from it, `findings.html` |
 | `design/` | the site's stylesheets (generated), the display font as base64 text, its licence |
 | `scripts/` | the generators named in `AGENTS.md` and the staged-secret scanner |
 | `docs/` | this page, `SCREENS.md`, and `housekeeping-ledger.md` (small dated cleanup items) |

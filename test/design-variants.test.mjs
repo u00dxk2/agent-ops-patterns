@@ -50,7 +50,7 @@ const EDITION_LINK = '</style>\n<link rel="stylesheet" href="../../../design/map
 const MAP_PAGES = ["agno", "anythingllm", "browser-use", "cline", "codex", "deer-flow", "goose", "hermes", "langchain", "opencode", "openhands", "pi"];
 
 describe("design-pass stylesheets", () => {
-  it("only the front page, the gallery page, the card pages and the map pages link a layout, each exactly once, after the page's own style", () => {
+  it("only the front page, the gallery page, the findings page, the card pages and the map pages link a layout, each exactly once, after the page's own style", () => {
     const pages = htmlPages();
     assert.ok(pages.length >= 14, `found ${pages.length} pages (if fewer, the walk stopped matching)`);
     let cards = 0, maps = 0;
@@ -61,9 +61,9 @@ describe("design-pass stylesheets", () => {
       if (rel === "index.html") {
         assert.deepEqual(links, ["design/plan-c.css"], "index.html links plan-c.css once");
         assert.ok(html.includes(FRONT_LINK), "index.html: the link sits right after </style>, before </head>");
-      } else if (rel === "gallery/index.html") {
-        assert.deepEqual(links, ["design/gallery.css"], "gallery/index.html links gallery.css once");
-        assert.ok(html.includes(GALLERY_LINK), "gallery/index.html: the link sits right after </style>, before </head>");
+      } else if (rel === "gallery/index.html" || rel === "gallery/findings.html") {
+        assert.deepEqual(links, ["design/gallery.css"], `${rel} links gallery.css once`);
+        assert.ok(html.includes(GALLERY_LINK), "gallery/index.html and gallery/findings.html: the link sits right after </style>, before </head>");
       } else if (/^gallery\/[\w-]+\/card\.html$/.test(rel)) {
         cards++;
         assert.deepEqual(links, ["design/card.css"], `${rel} links card.css once`);

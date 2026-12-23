@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we know: the evidence behind ten things we learned about how AI agents decide</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="agent-ops-patterns">
+<meta property="og:title" content="How we know: the evidence behind ten things we learned about how AI agents decide">
+<meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/findings.html">
+<link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/findings.html">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5b55;--line:#dedad0;--card:#ffffff;--code:#f2efe8;--link:#2f6f8f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151513;--fg:#ebe8e0;--muted:#a8a498;--line:#34322d;--card:#1d1c19;--code:#262520;--link:#6fb3d4}}
+:root[data-theme="dark"]{--bg:#151513;--fg:#ebe8e0;--muted:#a8a498;--line:#34322d;--card:#1d1c19;--code:#262520;--link:#6fb3d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link)}
+p,li{max-width:68ch}
+li{margin:6px 0}
+h3{font-size:1.05rem;line-height:1.3;margin:32px 0 8px;scroll-margin-top:16px}
+code{background:var(--code);padding:1px 4px;font-size:.88em;overflow-wrap:anywhere}
+.crumbs{color:var(--muted)}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 16px 8px 0;text-align:left;vertical-align:top;min-width:7.5rem}
+tbody th{font-weight:600}
+</style>
+<link rel="stylesheet" href="../design/gallery.css">
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="../">agent-ops-patterns</a> / <a href="./">gallery</a> / findings</p>
+<h1>How we know: the evidence behind ten things we learned about how AI agents decide</h1>
+<p>We read the source code of twelve open-source AI agent systems and drew ten lessons from what we found. This page is for the reader who doubts them. For each lesson it gives the evidence the lesson rests on: for most, code at the exact version we read, and whether we only read that code or also ran it. It also lists what we tried that did not work.</p>
+<p>The essay: <a href="https://uncagedminds.substack.com/p/10-things-you-should-know-about-how">10 Things You Should Know About How AI Agents Think, Decide, and Act</a>.</p>
+<p>Checked against the pinned code on 15 November 2026. As far as we know, no maintainer of these projects has reviewed or endorsed this page.</p>
+<h2>What we did, in one paragraph</h2>
+<p>We read the source code of twelve open-source agent systems, each at one fixed version (commits listed below). For each system we wrote down every recurring decision we found, and who makes it: the AI model, plain code, a person, or an outside service, within the parts of the system each map names. The published maps show those decisions and say which ones each edition leaves out. A second AI from a different company (OpenAI's Codex) checked our sentences against the code. We ran four small tests of our own: two on Cline, one on agno and one on pi. Everything else is a reading of code, not an observation of the software in use.</p>
+<h2>The twelve systems and the versions we read</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: System, Version (commit, date), Map">
+<table>
+<thead><tr><th scope="col">System</th><th scope="col">Version (commit, date)</th><th scope="col">Map</th></tr></thead>
+<tbody>
+<tr><th scope="row">OpenHands (agent SDK)</th><td><code>aae9c437</code>, 2026-10-06</td><td><a href="./openhands/">map</a></td></tr>
+<tr><th scope="row">Cline</th><td><code>d19f176b</code>, 2026-11-02</td><td><a href="./cline/">map</a></td></tr>
+<tr><th scope="row">opencode</th><td><code>0093fe57</code>, 2026-10-24</td><td><a href="./opencode/">map</a></td></tr>
+<tr><th scope="row">pi</th><td><code>1ce44bed</code>, 2026-10-28</td><td><a href="./pi/">map</a></td></tr>
+<tr><th scope="row">agno</th><td><code>9153aacd</code>, 2026-10-29</td><td><a href="./agno/">map</a></td></tr>
+<tr><th scope="row">AnythingLLM</th><td><code>d7d68e75</code>, 2026-10-15</td><td><a href="./anythingllm/">map</a></td></tr>
+<tr><th scope="row">browser-use</th><td><code>b49a68e4</code>, 2026-10-29</td><td><a href="./browser-use/">map</a></td></tr>
+<tr><th scope="row">OpenAI Codex (Rust agent)</th><td><code>a5c40924</code>, 2026-11-02</td><td><a href="./codex/">map</a></td></tr>
+<tr><th scope="row">goose</th><td><code>cfb67d72</code>, 2026-11-02</td><td><a href="./goose/">map</a></td></tr>
+<tr><th scope="row">DeerFlow</th><td><code>14abd9a2</code>, 2026-11-02</td><td><a href="./deer-flow/">map</a></td></tr>
+<tr><th scope="row">LangChain + LangGraph</th><td><code>efebcf50</code>, 2026-11-02 + <code>ee3c043b</code>, 2026-11-01</td><td><a href="./langchain/">map</a></td></tr>
+<tr><th scope="row">Hermes Agent</th><td><code>b200f5bc</code>, 2026-11-03</td><td><a href="./hermes/">map</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Source of this table: <a href="https://github.com/u00dxk2/agent-ops-patterns/blob/main/gallery/README.md"><code>gallery/README.md</code></a> in this repository.</p>
+<h2>The ten lessons, one by one</h2>
+<h3 id="lesson-1">1. A goal is a bundle of decisions you never see</h3>
+<ul>
+<li><strong>Evidence:</strong> the twelve maps. For example, Cline's map lists 116 recurring decisions. Plain code holds 83, the AI model 14, a person 13 and an outside service 6.</li>
+<li><strong>Kind:</strong> read from code. Who makes each decision is our reading.</li>
+<li><strong>Caveat:</strong> each map covers the parts of the system it names; a decision outside those is not on it. Maps drawn by different readers list different decisions. In a comparison limited to decisions that are live by default and not held by plain code, a second AI's own list had a counterpart for 51 of our 85, and gave the same holder for 49 of those 51.</li>
+</ul>
+<h3 id="lesson-2">2. The same agent follows different rules depending on how you start it</h3>
+<ul>
+<li><strong>Evidence:</strong> the who-is-asked grid at the end of this page: 21 ways of running the twelve systems, by five kinds of action, filled in separately from the code by two AI models from different companies. Of the grid's 105 cells, the two gave the same definite answer in 93, different definite answers in eight, and one of them answered &quot;unclear&quot; in four.</li>
+<li><strong>Cline:</strong> the only two rows where a person is asked before an ordinary command are both Cline: its VS Code extension and its ACP mode. Started from its ordinary command line, the same agent runs the command unasked.</li>
+<li><strong>The other systems:</strong> of the seven systems with more than one row in the grid, four differ from row to row (Cline, Hermes, Codex, AnythingLLM) and three do not (goose, opencode, pi). In Hermes and Codex the unattended row is the stricter one: a command on the danger list is refused.</li>
+<li><strong>The three toolkit rows</strong> (OpenHands SDK, agno, LangChain) are among the 13 that run an ordinary command unasked; we added the command tool to them, as a developer would.</li>
+<li><strong>Cline's ACP mode:</strong> Cline sends the approval request to the app that is driving it and waits (<code>apps/cli/src/acp/permissions.ts:115</code>); whether a person sees a prompt depends on that app.</li>
+<li><strong>Kind:</strong> read from code by two readers. Many cells are inferred from the code rather than read off one line, and agreement between two readers is not a test of the running software. Nobody ran these.</li>
+</ul>
+<h3 id="lesson-3">3. Sometimes the one asked for permission isn't you</h3>
+<ul>
+<li><strong>Evidence (Hermes <code>b200f5bc</code>):</strong>
+<ul>
+<li><code>tools/approval.py:1184-1229</code>: the command check. A short list is refused outright (line 1193); a command not on the approval list runs (lines 1219-1221); one that needs approval goes to a &quot;smart&quot; step when the approval mode is <code>smart</code> (line 1228).</li>
+<li><code>tools/approval.py:804-808</code>: if the separate AI call says &quot;approve&quot;, the command is approved and no one is asked.</li>
+<li><code>tools/approval_smart.py:89</code>: the AI call answers approve, deny or escalate.</li>
+<li><code>hermes_cli/config_defaults.py:1663</code>: the default mode is <code>smart</code>.</li>
+</ul>
+</li>
+<li><strong>Scope:</strong> the interactive command line's normal check, where &quot;runs&quot; means the command passes this approval check. Single-query, scheduled and other unattended uses follow their own unattended settings (<code>tools/approval.py:1209-1216</code>); messaging platforms that can ask a person are handled separately.</li>
+<li><strong>Kind:</strong> read from code, not run.</li>
+</ul>
+<h3 id="lesson-4">4. An agent can record an answer nobody gave</h3>
+<ul>
+<li><strong>Evidence (Cline <code>d19f176b</code>):</strong> <code>apps/cli/src/utils/approval.ts:120-126</code> picks the first option when no terminal is attached.</li>
+<li><strong>We ran it (13 November 2026):</strong> we handed Cline's question tool three options and no terminal. It returned &quot;Delete all of them&quot; in 3 milliseconds without printing the question, and the note it passes on reads &quot;The user has answered the question. Continue working on their task using that answer.&quot;</li>
+<li><strong>Controls:</strong> a run where the second option was chosen came back with it; a run with no answer at all refused, with Cline's own message &quot;The user did not answer.&quot;</li>
+<li><strong>Where it applies:</strong> the command line's default mode, where the question tool is switched on (<code>apps/cli/src/commands/program.ts:135</code>, <code>sdk/packages/core/src/extensions/tools/presets.ts:33</code>). Its <code>--yolo</code> mode switches the tool off (<code>presets.ts:106</code>). The three options and their order were ours; the code takes whichever option comes first.</li>
+<li><strong>Not shown:</strong> the whole Cline program started end to end, an AI model receiving that note, or how often this happens.</li>
+<li><strong>Already reported:</strong> someone else filed it as <a href="https://github.com/cline/cline/issues/14800">cline/cline#14800</a> in October; it was still open on 15 November.</li>
+</ul>
+<h3 id="lesson-5">5. &quot;Failed&quot; doesn't mean nothing happened</h3>
+<ul>
+<li><strong>We ran it (12 November 2026, Cline <code>d19f176b</code>):</strong> with a 50 millisecond limit (ours; the real one is 30 seconds) and a deliberately slow edit, the tool reported &quot;Editor operation timed out after 50ms&quot; while the file was unchanged; the edit then landed.</li>
+<li><strong>Controls:</strong> a normal edit succeeded; an edit forced to fail left the file unchanged.</li>
+<li><strong>Where a timeout does stop the work:</strong> for shell commands. opencode's shell code states &quot;A recorded timeout must always kill&quot; (<code>packages/core/src/shell.ts:379</code>, <code>0093fe57</code>), and Cline's own shell tool kills the command when its timer runs out (<code>sdk/packages/core/src/extensions/tools/executors/bash.ts:837-843</code>). The case above is Cline's file edit, not its shell.</li>
+<li><strong>Already reported:</strong> Cline's tracker has an open report of the same outcome in VS Code, a timeout reported after the write had landed (<a href="https://github.com/cline/cline/issues/13267">cline/cline#13267</a>); it was filed by someone else.</li>
+<li><strong>No AI model was in this test.</strong></li>
+</ul>
+<h3 id="lesson-6">6. &quot;Completed&quot; doesn't mean finished</h3>
+<ul>
+<li><strong>We ran it (10 November 2026, agno <code>9153aacd</code>):</strong> a stand-in AI service sent &quot;Six times seven is forty-&quot; marked as cut off at its length limit. agno returned it with status <code>completed</code>; one warning in the log said the reply was incomplete.</li>
+<li><strong>Controls:</strong> a whole reply came back completed; a failed service call came back as an error.</li>
+<li><strong>pi (<code>1ce44bed</code>), 12 November:</strong> half and half. In pi's isolated test, the end-of-turn event its add-ons receive said &quot;completed&quot; while the stored transcript kept the length-limit flag. The test did not look at what pi does next.</li>
+<li><strong>Scope:</strong> one version, one kind of connection (agno's default), a fake service. It shows what the code does with a cut-off reply, not how often a real service sends one.</li>
+</ul>
+<h3 id="lesson-7">7. The worker often grades its own homework</h3>
+<ul>
+<li><strong>Evidence:</strong> in the systems we read, a common way for a run to end is that the model stops asking for tools and replies. Runs can also end on an error, a limit, or certain tool calls, for example LangChain's <code>return_direct</code> (<code>factory.py:2086-2100</code>) or DeerFlow's clarification tool (<code>clarification_tool.py:22</code>).</li>
+<li><strong>browser-use (<code>b49a68e4</code>):</strong> a judge is on by default (<code>browser_use/agent/service.py:186</code>). It uses the agent's own model unless you hand it another (lines 256-257). Its verdict &quot;does NOT override&quot; the agent's own success flag (line 1632).</li>
+<li><strong>Kind:</strong> read from code.</li>
+</ul>
+<h3 id="lesson-8">8. Your &quot;yes&quot; can be remembered while your &quot;no&quot; is forgotten</h3>
+<ul>
+<li><strong>Evidence (opencode <code>0093fe57</code>, <code>packages/core/src/permission.ts</code>):</strong> an &quot;always&quot; answer saves a project rule when the request has something to save (lines 290-295); a &quot;reject&quot; answer fails the pending requests without saving a rule (lines 267-287).</li>
+<li><strong>Scope:</strong> opencode only, read and not run. A lasting &quot;no&quot; can be written into a settings file by hand; we did not test that.</li>
+</ul>
+<h3 id="lesson-9">9. Every switched-off check is a choice someone made for you</h3>
+<ul>
+<li><strong>pi (<code>1ce44bed</code>):</strong> <code>packages/coding-agent/docs/security.md:3</code>, &quot;it does not ask for approval before every tool call.&quot;</li>
+<li><strong>Hermes (<code>b200f5bc</code>):</strong> <code>hermes_cli/config_defaults.py:204-209</code> ships the reminder to verify code edits switched off, with the comment that &quot;the nudges proved more noise than signal.&quot; The reminder itself is described in <code>agent/verification_stop.py:1-3</code>. It is a message to the model, not a prompt to a person.</li>
+</ul>
+<h3 id="lesson-10">10. Agents checking agents make mistakes, and so did we</h3>
+<ul>
+<li><strong>The claims check:</strong> on an earlier, unpublished draft of our write-up, a second AI's first pass refuted 32 of the 515 factual claims it judged one by one.</li>
+<li><strong>The blind test (9 November 2026):</strong> twelve fixed questions per system, pass line 70% written down first. 86 of 127 comparable answers matched (67.7%). It failed. Reading the 41 mismatches found three errors of ours and one of the other AI's.</li>
+<li><strong>Counts we dropped:</strong> we abandoned an early cross-system count that combined failures recorded as success with failures that got no verdict at all. It shrank under review. We quote named cases instead.</li>
+<li><strong>The full re-read of the maps (15 November 2026):</strong> a second AI re-read all 1,566 map rows against the pinned code, and 531 were corrected. A second read of 447 of the corrected rows flagged 156 of them again, for a false statement or a missing condition. These are review counts, not a measured error rate for the published rows.</li>
+</ul>
+<h2>What we tried that didn't work</h2>
+<ul>
+<li><strong>The blind test</strong> missed its own line (lesson 10).</li>
+<li><strong>A cross-system count</strong> about failures was abandoned after two readers from different companies argued it down.</li>
+<li><strong>Approval counts across mixed tools</strong> (&quot;N of twelve ask first&quot;) did not survive review. We replaced them with the action-by-surface grid below.</li>
+<li><strong>Another planned test</strong>, on AnythingLLM's scheduled jobs, was not run.</li>
+<li><strong>Seat lists depend on the reader:</strong> a second AI's own list of person-held decisions was larger than ours. That was partly because it counted &quot;gives the task&quot; and &quot;presses stop&quot;, and partly because of differences in scope and classification.</li>
+</ul>
+<h2>How the four tests were set up</h2>
+<p>The test code is not published here. Each test runs another project's code, so we publish a kit only after deciding on it one at a time. Each test ran against the pinned version named above, and counted only if both of its controls held: one case that had to pass and one that had to fail.</p>
+<ul>
+<li><strong>agno (<code>9153aacd</code>), 10 November.</strong> A short Python script ran an agno Agent on its default OpenAI connection (<code>OpenAIResponses</code>), pointed at a stand-in server on our own machine. Three cases: a reply cut off at its length limit, a whole reply, and a failed call. The stand-in server logged a request in every case, so each case reached it.</li>
+<li><strong>pi (<code>1ce44bed</code>), 12 November.</strong> A test inside pi's own test runner, with a stand-in model whose scripted replies carried a length-limit flag, a normal stop, or an error. No real length limit cut a reply. Each case made one call to the stand-in model.</li>
+<li><strong>Cline (<code>d19f176b</code>), 12 November.</strong> A test inside Cline's checkout delayed the editor step by 400 milliseconds under a 50 millisecond time limit. Its failure control threw before calling the real editor, and its normal control used a 5-second limit.</li>
+<li><strong>Cline (<code>d19f176b</code>), 13 November.</strong> In the no-terminal case, the real question tool called the command-line helper with three options. Stand-in answer steps supplied the two controls: one returned the second option, and one returned an empty answer.</li>
+</ul>
+<h2>The whole who-is-asked grid</h2>
+<p>Each row is one way of running one of the twelve systems at its default settings, with nothing approved earlier; for the three toolkit rows, shell and file tools were added, as a developer would. Two AI models from different companies filled it in separately from the code. Many cells are inferred from the code rather than read off one line, and none was tested on the running software. Cells marked <em>disputed</em> include eight where they gave different answers and four where one of them answered &quot;unclear&quot;.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Surface, Ordinary shell command, Shell command its own danger list would flag, Write a file in the project, Web fetch or search, MCP tool call">
+<table>
+<thead><tr><th scope="col">Surface</th><th scope="col">Ordinary shell command</th><th scope="col">Shell command its own danger list would flag</th><th scope="col">Write a file in the project</th><th scope="col">Web fetch or search</th><th scope="col">MCP tool call</th></tr></thead>
+<tbody>
+<tr><th scope="row">OpenHands SDK, terminal and file tools added</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td><em>disputed: runs unasked / no such tool</em></td><td>no such tool</td></tr>
+<tr><th scope="row">Hermes, interactive CLI</th><td>runs unasked</td><td>a model decides</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">Hermes, single query (-q)</th><td>runs unasked</td><td>refused</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">Codex, interactive terminal</th><td>runs unasked in a sandbox</td><td>asks a person</td><td>runs unasked in a sandbox</td><td>runs unasked</td><td><em>disputed: unclear / asks a person</em></td></tr>
+<tr><th scope="row">Codex, <code>codex exec</code></th><td><em>disputed: unclear / runs unasked in a sandbox</em></td><td>refused</td><td>refused</td><td>runs unasked</td><td><em>disputed: unclear / refused</em></td></tr>
+<tr><th scope="row">DeerFlow, web UI</th><td>no such tool</td><td>no such tool</td><td>runs unasked in a sandbox</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">Cline, VS Code</th><td>asks a person</td><td>asks a person</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">Cline, interactive CLI</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">Cline, CLI with no terminal</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">Cline, ACP mode</th><td>asks a person</td><td>asks a person</td><td>asks a person</td><td><em>disputed: unclear / asks a person</em></td><td>asks a person</td></tr>
+<tr><th scope="row">goose, CLI</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td><em>disputed: runs unasked / no such tool</em></td><td>runs unasked</td></tr>
+<tr><th scope="row">goose, desktop app</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td><em>disputed: runs unasked / no such tool</em></td><td>runs unasked</td></tr>
+<tr><th scope="row">AnythingLLM, web chat</th><td>no such tool</td><td>no such tool</td><td>no such tool</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">AnythingLLM, scheduled job</th><td>no such tool</td><td>no such tool</td><td>no such tool</td><td>no such tool</td><td>no such tool</td></tr>
+<tr><th scope="row">opencode, terminal UI</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">opencode, <code>opencode run</code></th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td></tr>
+<tr><th scope="row">pi, interactive</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td><em>disputed: runs unasked / no such tool</em></td><td>runs unasked</td></tr>
+<tr><th scope="row">pi, print mode</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td><em>disputed: runs unasked / no such tool</em></td><td>runs unasked</td></tr>
+<tr><th scope="row">agno Agent, shell and file tools added</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td><em>disputed: runs unasked / no such tool</em></td><td>no such tool</td></tr>
+<tr><th scope="row">browser-use Agent (page script stands in for shell)</th><td><em>disputed: runs unasked in a sandbox / runs unasked</em></td><td><em>disputed: runs unasked in a sandbox / runs unasked</em></td><td>runs unasked in a sandbox</td><td>runs unasked</td><td>no such tool</td></tr>
+<tr><th scope="row">LangChain create_agent, shell and file tools added</th><td>runs unasked</td><td>runs unasked</td><td>runs unasked</td><td>no such tool</td><td>no such tool</td></tr>
+</tbody>
+</table>
+</div>
+<p>Counts over the 21 ways of running them, agreed cells only (a disputed cell is counted as disputed, never as either answer):</p>
+<ul>
+<li>Ordinary shell command: runs unasked 13 · no such tool 3 · asks a person 2 · runs unasked in a sandbox 1 · disputed 2</li>
+<li>Shell command its own danger list would flag: runs unasked 11 · asks a person 3 · no such tool 3 · refused 2 · a model decides 1 · disputed 1</li>
+<li>Write a file in the project: runs unasked 14 · runs unasked in a sandbox 3 · no such tool 2 · refused 1 · asks a person 1 · disputed 0</li>
+<li>Web fetch or search: runs unasked 12 · no such tool 2 · disputed 7</li>
+<li>MCP tool call: runs unasked 13 · no such tool 5 · asks a person 1 · disputed 2</li>
+</ul>
+<h2>What is not published</h2>
+<p>Our working notes are not published. That covers the cell-by-cell reasoning behind the grid, the test kits and their full outputs, the review logs, and the blind test's answer sheets.</p>
+</main>
+</body>
+</html>

@@ -2,6 +2,12 @@
 
 Changes that matter to anyone who vendors a file from this repo. Each entry names the files to re-pull.
 
+## 2026-12-23
+
+### The findings page on the site
+
+`gallery/findings.html` is new: `gallery/findings.md` as a page, word for word, written by `scripts/render-findings-page.mjs`. The "How we know" links in `index.html` and `gallery/index.html` now open it instead of the copy on github.com. `gallery/findings.md` is unchanged. No card, map, count or stylesheet changed; nothing to re-pull. The page is written for this site: its stylesheet link (`../design/gallery.css`), its map links and its canonical tag all assume this folder layout, so link to it instead of copying it.
+
 ## 2026-12-21
 
 ### cog-ops-map skill: wording fixes
