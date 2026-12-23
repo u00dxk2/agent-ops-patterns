@@ -63,7 +63,8 @@ GitHub Pages serves `main` as plain files (`.nojekyll`). `docs/SCREENS.md` lists
   `EXCLUDED` in `scripts/build-sitemap.mjs` (`test/site-floor.test.mjs` checks both). The verification
   file is not a page: it is in `NOT_PAGES` and carries neither.
   After a change to a page's words, commit the page first (the builder refuses uncommitted `.html`
-  changes), then run `node scripts/build-sitemap.mjs` in a full clone and commit `sitemap.xml`.
+  changes), then run `node scripts/build-sitemap.mjs` in a full clone and commit `sitemap.xml`. It reads
+  each page's git history and has taken several minutes, so run it on its own.
 - Pages deploys on push without waiting for CI, so run `npm test` before pushing to `main`.
 
 **Changing a map's count** (a seat or row total): update the map page and every summary that repeats
