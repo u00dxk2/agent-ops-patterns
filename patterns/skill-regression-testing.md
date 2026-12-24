@@ -1,6 +1,6 @@
 # Skill regression testing: treating agent instructions as process code
 
-Agent "skills" (or slash-commands, playbooks, standing prompts — reusable instruction files an agent loads to do a job) are the process layer of an agent system. In our own system, and in the public agent-orchestration projects we looked at informally in July 2026, prompt and skill regression testing was the thinnest layer we saw. That was a look around, not a survey - no population, no criteria, no rubric. Treat it as a thing we noticed, and check whether it's true of you.
+Agent "skills" (or slash-commands, playbooks, standing prompts — reusable instruction files an agent loads to do a job) are the process layer of an agent system.
 
 These are the practices we suggest.
 
@@ -50,4 +50,3 @@ Prompt-level harnesses exist ([promptfoo](https://github.com/promptfoo/promptfoo
 - **Benchmark-gating assumes the output is scorable, and the cheap scoring rule measures form.** "Did the output contain the required sections" is honest about what it is — a structural check. A skill can pass it while its judgment degrades, because the part that got worse is the part no cheap rule reads. For skills whose value *is* taste (what to prioritize, what to leave out), expect the benchmark to be the weakest link rather than the arbiter, and say which one you have.
 - **Shadow-A/B needs traffic most skills will never see.** Stable-hash assignment and an auto-rollback threshold are sound and they need enough work-items to tell a real move from noise. Below that N the rollback fires on variance, and the discipline of §3 — a margin declared before you look — is doing all the work anyway.
 - **Human-gated edits are a trade, not a free win.** §1 describes the conservative side, and its cost is latency: every fix waits on a person, and in a fast-moving system that queue is where improvements quietly die. The bet is that an instruction layer nobody can silently rewrite is worth more than the edits you lose. It is a bet, and it is worth re-checking against your own throughput.
-- **What the opening says about other projects comes from a look around in July 2026, not a survey.** It is repeated here because it is the kind of line that gets quoted without its caveat.
