@@ -6,11 +6,11 @@ Changes that matter to anyone who vendors a file from this repo. Each entry name
 
 ### The plugin at 0.3.1, and two corrected statements
 
-**Re-pull:** `.claude-plugin/`, `patterns/skill-regression-testing.md`.
+**Re-pull:** `.claude-plugin/`, `patterns/skill-regression-testing.md`, `gallery/index.html`.
 
-The plugin version is now 0.3.1. It carries the edits made to the CS329A and cog-ops-map skills after 0.3.0 without a version bump, and a missing comma in the marketplace description. Claude Code keeps an installed plugin at its version until the number changes, so a copy installed at 0.3.0 does not get those edits until it updates. No skill file changed in this entry.
-
-`patterns/skill-regression-testing.md` said agents in our system cannot modify their own skill files. Until late August 2026 a human normally installed those edits; section 1 now says so and gives the current practice, and "Limits" dates the former one. The gallery page said each map is self-contained with no external requests; every map links this site's own `design/map.css`, and the page now says that.
+- `.claude-plugin/`: version 0.3.1, so that a copy installed at 0.3.0 can update to the skill edits made since. The marketplace description gains a missing comma. No skill file changed in this entry.
+- `patterns/skill-regression-testing.md`, section 1: who installs edits to our agents' skill files, before and since late August 2026.
+- `gallery/index.html`: what a map page loads.
 
 ## 2026-12-23
 
