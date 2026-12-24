@@ -2,7 +2,7 @@
 
 Agent "skills" (or slash-commands, playbooks, standing prompts — reusable instruction files an agent loads to do a job) are the process layer of an agent system. In our own system, and in the public agent-orchestration projects we looked at informally in July 2026, prompt and skill regression testing was the thinnest layer we saw. That was a look around, not a survey - no population, no criteria, no rubric. Treat it as a thing we noticed, and check whether it's true of you.
 
-These are the practices we suggest. Instructions kept in versioned files are enough to start; section 3 also needs test inputs and a scoring rule, and section 4 needs live traffic and an outcome to measure.
+These are the practices we suggest.
 
 ## 1. Skills are code
 
@@ -39,7 +39,7 @@ If the benchmark genuinely doesn't capture the benefit, the fix is a better benc
 
 ## 6. What exists off the shelf
 
-Prompt-level harnesses exist ([promptfoo](https://github.com/promptfoo/promptfoo)'s matrices and assertions; [DeepEval](https://github.com/confident-ai/deepeval)'s local eval traces) and are worth wiring in if your skills reduce cleanly to prompt-in/text-out. For multi-step runs that use tools, the outcome lives in what the agent did, not in one completion, so score the actions and results too. There, your outcome stream is the eval, which is why the shadow-A/B shape matters.
+Prompt-level harnesses exist ([promptfoo](https://github.com/promptfoo/promptfoo)'s matrices and assertions; [DeepEval](https://github.com/confident-ai/deepeval)'s local eval traces) and are worth wiring in if your skills reduce cleanly to prompt-in/text-out. When success depends on which actions the agent took or what those actions changed, score the actions and their results too.
 
 ## Adoption order
 
