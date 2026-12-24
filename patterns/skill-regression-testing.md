@@ -1,12 +1,12 @@
 # Skill regression testing: treating agent instructions as process code
 
-Agent "skills" (or slash-commands, playbooks, standing prompts — reusable instruction files an agent loads to do a job) are the process layer of an agent system. They get edited constantly, and almost nobody tests the edits. In our own system, and in the public agent-orchestration projects we looked at informally in July 2026, prompt and skill regression testing was the thinnest layer in the stack: teams that would never merge code without CI hand-edit the instructions that *drive* the code and ship on vibes. That was a look around, not a survey - no population, no criteria, no rubric. Treat it as a thing we noticed, and check whether it's true of you.
+Agent "skills" (or slash-commands, playbooks, standing prompts — reusable instruction files an agent loads to do a job) are the process layer of an agent system. In our own system, and in the public agent-orchestration projects we looked at informally in July 2026, prompt and skill regression testing was the thinnest layer we saw. That was a look around, not a survey - no population, no criteria, no rubric. Treat it as a thing we noticed, and check whether it's true of you.
 
-These are the practices that replaced vibes for us. They assume nothing about your harness beyond "instructions live in versioned files."
+These are the practices we suggest. Instructions kept in versioned files are enough to start; section 3 also needs test inputs and a scoring rule, and section 4 needs live traffic and an outcome to measure.
 
 ## 1. Skills are code
 
-Version them, diff them, review them, and — this is the uncomfortable one — restrict who can edit them. Before August 28, 2026, our written practice called for agents to draft skill edits and for a human to install them. Some direct edits were made with human approval. Since then, agents may apply a skill edit themselves. A self-editing instruction layer is a quiet way to lose the properties you thought you'd pinned down. Some public frameworks take the opposite bet — background loops that self-edit skills with no human gate. That's a coherent trade (their reasoning: the agent can already execute arbitrary code anyway); a human install step is the conservative side of it, and the case for it is that the skill layer is where we pin down every property the rest of this document depends on.
+Version them, diff them, review them, and — this is the uncomfortable one — restrict who can edit them. Before August 28, 2026, our written practice called for agents to draft skill edits and for a human to install them. Some direct edits were made with human approval. Since then, agents may apply a skill edit themselves. A self-editing instruction layer is a quiet way to lose the properties you thought you'd pinned down. The opposite bet is to let agents edit skills with no human approval, which was the default in the version of Hermes Agent we [mapped](../gallery/hermes/index.html). A human install step is the conservative side of that trade.
 
 ## 2. TDD for skills: author against a watched failure
 
@@ -39,15 +39,15 @@ If the benchmark genuinely doesn't capture the benefit, the fix is a better benc
 
 ## 6. What exists off the shelf
 
-Prompt-level harnesses exist ([promptfoo](https://github.com/promptfoo/promptfoo)'s matrices and assertions; [DeepEval](https://github.com/confident-ai/deepeval)'s local eval traces) and are worth wiring in if your skills reduce cleanly to prompt-in/text-out. The gap they don't cover — and where the patterns above do the work — is *skill-native* behavior: multi-step tool-using runs where the outcome lives in what the agent did, not in one completion. There, your outcome stream is the eval, which is why the shadow-A/B shape matters.
+Prompt-level harnesses exist ([promptfoo](https://github.com/promptfoo/promptfoo)'s matrices and assertions; [DeepEval](https://github.com/confident-ai/deepeval)'s local eval traces) and are worth wiring in if your skills reduce cleanly to prompt-in/text-out. For multi-step runs that use tools, the outcome lives in what the agent did, not in one completion, so score the actions and results too. There, your outcome stream is the eval, which is why the shadow-A/B shape matters.
 
 ## Adoption order
 
-(1) Put skills under version control with human-gated edits — free. (2) Start keeping failure transcripts and authoring skills against them — cheap, immediately clarifying. (3) Add benchmark-gating to your top 2-3 most-edited skills. (4) Shadow-A/B only where traffic justifies it.
+(1) Put skills under version control, with human-gated edits if you accept the wait (see Limits). (2) Start keeping failure transcripts and authoring skills against them — cheap, immediately clarifying. (3) Add benchmark-gating to your top 2-3 most-edited skills. (4) Shadow-A/B only where traffic justifies it.
 
 ## Limits
 
 - **Benchmark-gating assumes the output is scorable, and the cheap scoring rule measures form.** "Did the output contain the required sections" is honest about what it is — a structural check. A skill can pass it while its judgment degrades, because the part that got worse is the part no cheap rule reads. For skills whose value *is* taste (what to prioritize, what to leave out), expect the benchmark to be the weakest link rather than the arbiter, and say which one you have.
 - **Shadow-A/B needs traffic most skills will never see.** Stable-hash assignment and an auto-rollback threshold are sound and they need enough work-items to tell a real move from noise. Below that N the rollback fires on variance, and the discipline of §3 — a margin declared before you look — is doing all the work anyway.
 - **Human-gated edits are a trade, not a free win.** §1 describes the conservative side, and its cost is latency: every fix waits on a person, and in a fast-moving system that queue is where improvements quietly die. The bet is that an instruction layer nobody can silently rewrite is worth more than the edits you lose. It is a bet, and it is worth re-checking against your own throughput.
-- **§6's read of the ecosystem was a look around in July 2026, not a survey** — the document says so where it makes the claim, and it is repeated here because it is the kind of line that gets quoted without its caveat.
+- **What the opening says about other projects comes from a look around in July 2026, not a survey.** It is repeated here because it is the kind of line that gets quoted without its caveat.
