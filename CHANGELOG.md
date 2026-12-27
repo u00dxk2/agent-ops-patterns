@@ -10,6 +10,8 @@ Changes that matter to anyone who vendors a file from this repo. Each entry name
 
 Gap 20 said that after one task uses its refinement attempts, every later task is accepted on its first finish. That was too broad: a hook can still block a finish. It now says later finishes get no critic retry at that limit. The same sentence on card G11 changed with it. No count, tag, commit or date on the map changed.
 
+Gap 20 also links our upstream report, OpenHands/software-agent-sdk#7790, and VascoSch92's comment of 2026-06-16, which had already said that the counter is never reset. No rating or count changed.
+
 ## 2026-12-24
 
 ### The plugin at 0.3.1, and two corrected statements
