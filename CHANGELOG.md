@@ -2,6 +2,14 @@
 
 Changes that matter to anyone who vendors a file from this repo. Each entry names the files to re-pull.
 
+## 2026-12-27
+
+### OpenHands map: gap 20 narrowed
+
+**Re-pull:** `gallery/openhands/index.html`.
+
+Gap 20 said that after one task uses its refinement attempts, every later task is accepted on its first finish. That was too broad: a hook can still block a finish. It now says later finishes get no critic retry at that limit. The same sentence on card G11 changed with it. No count, tag, commit or date on the map changed.
+
 ## 2026-12-24
 
 ### The plugin at 0.3.1, and two corrected statements
