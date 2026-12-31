@@ -4,6 +4,20 @@ Changes that matter to anyone who vendors a file from this repo. Each entry name
 
 ## 2026-12-31
 
+### Corrections to the AnythingLLM, Cline, pi, LangChain and agno maps
+
+**Re-pull:** `gallery/anythingllm/index.html`, `gallery/cline/index.html`, `gallery/pi/index.html`, `gallery/langchain/index.html` and `gallery/agno/index.html`.
+
+We read each card on these five maps alone, and corrected answers that could mislead a reader who saw only that card. Many left out a condition, such as a feature that is off by default:
+
+- **AnythingLLM:** cards A1, A3, B1, B8, B10, B11, C4, C5 and F10 are revised.
+- **Cline:** cards A13, F1, F3, F4 and I2 are revised.
+- **pi:** cards A14, C8, G1 and I4 are revised.
+- **LangChain:** cards E8, E11 and G8 are revised.
+- **agno:** cards A1, C10, D1 and F4 are revised.
+
+No count, holder, commit or date on these maps changed.
+
 ### Corrections to the Hermes Agent, opencode and goose maps
 
 **Re-pull:** `gallery/hermes/index.html`, `gallery/goose/index.html`, `gallery/opencode/index.html`, `gallery/opencode/card.html` and `gallery/cards/opencode.json`.
