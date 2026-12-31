@@ -4,16 +4,17 @@ Changes that matter to anyone who vendors a file from this repo. Each entry name
 
 ## 2026-12-31
 
-### Corrections to the Hermes Agent and opencode maps
+### Corrections to the Hermes Agent, opencode and goose maps
 
-**Re-pull:** `gallery/hermes/index.html`, `gallery/opencode/index.html`, `gallery/opencode/card.html` and `gallery/cards/opencode.json`.
+**Re-pull:** `gallery/hermes/index.html`, `gallery/goose/index.html`, `gallery/opencode/index.html`, `gallery/opencode/card.html` and `gallery/cards/opencode.json`.
 
 We corrected sentences that were wrong or too broad at the commits we mapped:
 
 - **Hermes Agent:** cards A3, A6, B16, C7, C23, D24, E3, E16, F23, H14 and I10 are revised.
 - **opencode:** cards A6, C1, E4 and F10 are revised. The summary card's answer to C1 now says that code checks a local call's arguments when a schema validator is available; it had said each call is checked.
+- **goose:** card H10 is revised. The prompt that changes an app carries any stored PRD, which an earlier change may have rewritten; we had said the original PRD.
 
-No count, commit or date on either map changed, and the card format is unchanged (`aop-decides-card/v1`).
+No count, commit or date on these maps changed, and the card format is unchanged (`aop-decides-card/v1`).
 
 ## 2026-12-30
 
