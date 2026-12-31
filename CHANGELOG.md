@@ -2,6 +2,14 @@
 
 Changes that matter to anyone who vendors a file from this repo. Each entry names the files to re-pull.
 
+## 2026-12-30
+
+### browser-use map: a version note
+
+**Re-pull:** `gallery/browser-use/index.html`.
+
+The page now says which version it describes: "This map describes browser-use 0.13.14. browser-use 1.0, released in November 2026, replaced this agent, and this map does not describe it." No card, count or commit on the map changed.
+
 ## 2026-12-27
 
 ### OpenHands map: gap 20 narrowed
