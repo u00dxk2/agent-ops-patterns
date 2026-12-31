@@ -120,7 +120,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 <ul class="judgments">
 <li class="j">
   <p class="q">What does the agent do next?</p>
-  <p class="a"><span class="holder holder-model">Decided by an AI model</span> The session's model decides in one call per step: answer in text, or call tools with arguments it chooses. Code then checks each call against the tool's schema.</p>
+  <p class="a"><span class="holder holder-model">Decided by an AI model</span> The session's model decides in one call per step: answer in text, or call tools with arguments it chooses. Before executing a local call, code checks its arguments when a schema validator is available.</p>
   <p class="ev"><a href="https://github.com/anomalyco/opencode/blob/0093fe5782766f180167efab86fb8fdb3c5b6a4a/packages/core/src/session/runner/step.ts#L107" title="packages/core/src/session/runner/step.ts:107"><code>step.ts:107</code></a> · decision C1 in the full map</p>
 </li>
 <li class="j">

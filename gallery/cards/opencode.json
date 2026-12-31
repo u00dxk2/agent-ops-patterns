@@ -95,7 +95,7 @@
       "stage": "other",
       "question": "What does the agent do next?",
       "holder": "model",
-      "answer": "The session's model decides in one call per step: answer in text, or call tools with arguments it chooses. Code then checks each call against the tool's schema.",
+      "answer": "The session's model decides in one call per step: answer in text, or call tools with arguments it chooses. Before executing a local call, code checks its arguments when a schema validator is available.",
       "evidence": "packages/core/src/session/runner/step.ts:107"
     },
     {
