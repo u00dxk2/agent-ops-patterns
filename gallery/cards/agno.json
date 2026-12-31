@@ -15,7 +15,7 @@
       "stage": "other",
       "question": "When an agent is built without a model, which model answers its requests?",
       "holder": "code",
-      "answer": "OpenAI's gpt-5.4 through the Responses API; any model the developer passes wins.",
+      "answer": "OpenAI's gpt-5.4 through the Responses API, except that an agent inside a team takes the team's model; any model the developer passes wins.",
       "evidence": "libs/agno/agno/agent/_init.py:89-101"
     },
     {

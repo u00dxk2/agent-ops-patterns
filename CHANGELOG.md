@@ -6,7 +6,7 @@ Changes that matter to anyone who vendors a file from this repo. Each entry name
 
 ### Corrections to the AnythingLLM, Cline, pi, LangChain and agno maps
 
-**Re-pull:** `gallery/anythingllm/index.html`, `gallery/cline/index.html`, `gallery/pi/index.html`, `gallery/langchain/index.html` and `gallery/agno/index.html`.
+**Re-pull:** `gallery/anythingllm/index.html`, `gallery/cline/index.html`, `gallery/pi/index.html`, `gallery/langchain/index.html`, `gallery/agno/index.html`, `gallery/agno/card.html` and `gallery/cards/agno.json`.
 
 We read each card on these five maps alone, and corrected answers that could mislead a reader who saw only that card. Many left out a condition, such as a feature that is off by default:
 
@@ -14,7 +14,7 @@ We read each card on these five maps alone, and corrected answers that could mis
 - **Cline:** cards A13, F1, F3, F4 and I2 are revised.
 - **pi:** cards A14, C8, G1 and I4 are revised.
 - **LangChain:** cards E8, E11 and G8 are revised.
-- **agno:** cards A1, C10, D1 and F4 are revised.
+- **agno:** cards A1, C10, D1 and F4 are revised. The summary card's answer to A1 now has the same exception: an agent inside a team takes the team's model.
 
 No count, holder, commit or date on these maps changed.
 
