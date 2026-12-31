@@ -104,7 +104,7 @@ of those 51.
 - **Not shown:** the whole Cline program started end to end, an AI model receiving that note, or how often this
   happens.
 - **Already reported:** someone else filed it as
-  [cline/cline#14800](https://github.com/cline/cline/issues/14800) in October; it was still open on 15 November.
+  [cline/cline#14800](https://github.com/cline/cline/issues/14800) in October; it was still open on 30 December.
 
 <a name="lesson-5"></a>
 
@@ -118,7 +118,7 @@ of those 51.
   always kill" (`packages/core/src/shell.ts:379`, `0093fe57`), and Cline's own shell tool kills the command when its
   timer runs out (`sdk/packages/core/src/extensions/tools/executors/bash.ts:837-843`). The case above is Cline's file
   edit, not its shell.
-- **Already reported:** Cline's tracker has an open report of the same outcome in VS Code, a timeout reported after
+- **Already reported:** Cline's tracker has a report, closed as not planned in November 2026, of the same outcome in VS Code, a timeout reported after
   the write had landed ([cline/cline#13267](https://github.com/cline/cline/issues/13267)); it was filed by someone
   else.
 - **No AI model was in this test.**
@@ -143,7 +143,7 @@ of those 51.
 - **Evidence:** in the systems we read, a common way for a run to end is that the model stops asking for tools and
   replies. Runs can also end on an error, a limit, or certain tool calls, for example LangChain's `return_direct`
   (`factory.py:2086-2100`) or DeerFlow's clarification tool (`clarification_tool.py:22`).
-- **browser-use (`b49a68e4`):** a judge is on by default (`browser_use/agent/service.py:186`). It uses the agent's own
+- **browser-use (`b49a68e4`, 0.13.14):** a judge is on by default (`browser_use/agent/service.py:186`). It uses the agent's own
   model unless you hand it another (lines 256-257). Its verdict "does NOT override" the agent's own success flag (line
   1632).
 - **Kind:** read from code.

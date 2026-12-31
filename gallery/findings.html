@@ -94,14 +94,14 @@ tbody th{font-weight:600}
 <li><strong>Controls:</strong> a run where the second option was chosen came back with it; a run with no answer at all refused, with Cline's own message &quot;The user did not answer.&quot;</li>
 <li><strong>Where it applies:</strong> the command line's default mode, where the question tool is switched on (<code>apps/cli/src/commands/program.ts:135</code>, <code>sdk/packages/core/src/extensions/tools/presets.ts:33</code>). Its <code>--yolo</code> mode switches the tool off (<code>presets.ts:106</code>). The three options and their order were ours; the code takes whichever option comes first.</li>
 <li><strong>Not shown:</strong> the whole Cline program started end to end, an AI model receiving that note, or how often this happens.</li>
-<li><strong>Already reported:</strong> someone else filed it as <a href="https://github.com/cline/cline/issues/14800">cline/cline#14800</a> in October; it was still open on 15 November.</li>
+<li><strong>Already reported:</strong> someone else filed it as <a href="https://github.com/cline/cline/issues/14800">cline/cline#14800</a> in October; it was still open on 30 December.</li>
 </ul>
 <h3 id="lesson-5">5. &quot;Failed&quot; doesn't mean nothing happened</h3>
 <ul>
 <li><strong>We ran it (12 November 2026, Cline <code>d19f176b</code>):</strong> with a 50 millisecond limit (ours; the real one is 30 seconds) and a deliberately slow edit, the tool reported &quot;Editor operation timed out after 50ms&quot; while the file was unchanged; the edit then landed.</li>
 <li><strong>Controls:</strong> a normal edit succeeded; an edit forced to fail left the file unchanged.</li>
 <li><strong>Where a timeout does stop the work:</strong> for shell commands. opencode's shell code states &quot;A recorded timeout must always kill&quot; (<code>packages/core/src/shell.ts:379</code>, <code>0093fe57</code>), and Cline's own shell tool kills the command when its timer runs out (<code>sdk/packages/core/src/extensions/tools/executors/bash.ts:837-843</code>). The case above is Cline's file edit, not its shell.</li>
-<li><strong>Already reported:</strong> Cline's tracker has an open report of the same outcome in VS Code, a timeout reported after the write had landed (<a href="https://github.com/cline/cline/issues/13267">cline/cline#13267</a>); it was filed by someone else.</li>
+<li><strong>Already reported:</strong> Cline's tracker has a report, closed as not planned in November 2026, of the same outcome in VS Code, a timeout reported after the write had landed (<a href="https://github.com/cline/cline/issues/13267">cline/cline#13267</a>); it was filed by someone else.</li>
 <li><strong>No AI model was in this test.</strong></li>
 </ul>
 <h3 id="lesson-6">6. &quot;Completed&quot; doesn't mean finished</h3>
@@ -114,7 +114,7 @@ tbody th{font-weight:600}
 <h3 id="lesson-7">7. The worker often grades its own homework</h3>
 <ul>
 <li><strong>Evidence:</strong> in the systems we read, a common way for a run to end is that the model stops asking for tools and replies. Runs can also end on an error, a limit, or certain tool calls, for example LangChain's <code>return_direct</code> (<code>factory.py:2086-2100</code>) or DeerFlow's clarification tool (<code>clarification_tool.py:22</code>).</li>
-<li><strong>browser-use (<code>b49a68e4</code>):</strong> a judge is on by default (<code>browser_use/agent/service.py:186</code>). It uses the agent's own model unless you hand it another (lines 256-257). Its verdict &quot;does NOT override&quot; the agent's own success flag (line 1632).</li>
+<li><strong>browser-use (<code>b49a68e4</code>, 0.13.14):</strong> a judge is on by default (<code>browser_use/agent/service.py:186</code>). It uses the agent's own model unless you hand it another (lines 256-257). Its verdict &quot;does NOT override&quot; the agent's own success flag (line 1632).</li>
 <li><strong>Kind:</strong> read from code.</li>
 </ul>
 <h3 id="lesson-8">8. Your &quot;yes&quot; can be remembered while your &quot;no&quot; is forgotten</h3>
