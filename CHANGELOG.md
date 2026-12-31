@@ -4,6 +4,27 @@ Changes that matter to anyone who vendors a file from this repo. Each entry name
 
 ## 2026-12-30
 
+### Corrections across the twelve maps and cards
+
+**Re-pull:** every `gallery/<slug>/index.html`, `gallery/<slug>/card.html` and `gallery/cards/<slug>.json` (not `gallery/openhands/edition-1/`), `gallery/findings.md`, `gallery/findings.html` and `design/plan-c.css`. `README.md`, `index.html`, `gallery/README.md` and `gallery/index.html` changed too.
+
+We read our pages again, against the code at the commits we mapped and against newer versions. Some of what we corrected was our own error, wrong at the commit we mapped:
+
+- **Hermes Agent:** card C21 is removed. An ordinary `/moa` prompt temporarily switches to a model preset, which card C22 covers. The map now shows 278 cards (107 rule, 171 ruling), not 279. Twelve cards are revised: A5, C22, C35, D12, D16, D18, D27, D35, D47, D59, F41 and H5.
+- **browser-use:** we said its actions run "as soon as they are parsed". Stop checks and the optional new-step callback come first, and a URL or focus change skips any remaining actions. The pages now say that 0.13.14 shows no approval prompt by default.
+- **agno:** a reply cut off by the token limit can be reported as completed; we had said it always is. Cards D3, E4 and E10 are revised.
+- **AnythingLLM:** a successful scheduled run is saved as "completed", managers can export chats, and a new batch can reread processed chats (G3, I3 and the card's third problem). F10 is revised.
+- **Cline:** the command line does not offer the `tasks` tool (D14).
+- **Cline and OpenHands:** eight citations now name their file and where the lines end.
+
+Other edits add version labels, release comparisons and tracker updates:
+
+- Every map and card says which version or commit it describes.
+- Eleven cards include a newer-code comparison.
+- Two problems, one each on the browser-use and DeerFlow cards, go from `fix-proposed` to `already-tracked`: the linked pull requests were closed without being merged.
+
+The card format is unchanged (`aop-decides-card/v1`).
+
 ### browser-use map: a version note
 
 **Re-pull:** `gallery/browser-use/index.html`.
