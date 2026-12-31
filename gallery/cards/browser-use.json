@@ -8,14 +8,14 @@
     "mappedAt": "2026-10-29"
   },
   "fullMapUrl": "https://u00dxk2.github.io/agent-ops-patterns/gallery/browser-use/",
-  "summary": "In browser-use, the AI model chooses the actions on each of its steps (code may first open a web address named in the task) and decides the task is finished by calling done. Among the decisions this map shows, nobody is asked before an action runs, so a form submit or a script the model writes goes ahead on its own, and code clicks OK on alerts and confirm dialogs. The built-in limits on how long a run goes are counts, not judgments (by default 500 steps, or 5 failed steps in a row and then one last step that may only report the result), and the run's success flag is the model's value when it gives one and true when it does not; a second model call grades the run without changing that flag.",
+  "summary": "This card describes browser-use 0.13.14. browser-use 1.0, released in November 2026, replaced this agent, and this card does not describe it. In browser-use, the AI model chooses the actions on each of its steps (code may first open a web address named in the task) and decides the task is finished by calling done. Among the decisions this map shows, nobody is asked before an action runs, so a form submit or a script the model writes goes ahead on its own, and code clicks OK on alerts and confirm dialogs. The built-in limits on how long a run goes are counts, not judgments (by default 500 steps, or 5 failed steps in a row and then one last step that may only report the result), and the run's success flag is the model's value when it gives one and true when it does not; a second model call grades the run without changing that flag.",
   "judgments": [
     {
       "id": "D17",
       "stage": "gatekeeping",
       "question": "Before the agent submits, buys, sends, deletes or runs page JavaScript, does anyone approve it?",
       "holder": "code",
-      "answer": "Nobody is asked: the model's actions run as soon as they are parsed. An integrator can add a check in their own code through the step callback, which sees the proposed actions before they run.",
+      "answer": "By default, nobody is asked before the model's actions are attempted. An integrator can add a check in their own code through the step callback, which sees the proposed actions before they run. Version 1.0.12 has no such callback.",
       "evidence": "browser_use/agent/service.py:1201-1217"
     },
     {
@@ -103,26 +103,26 @@
       "stage": "other",
       "question": "What should the agent do next?",
       "holder": "model",
-      "answer": "Every step, the model (by default Browser Use's hosted bu-2-0) reads the task, the page and the history and returns up to five actions; code runs them in order.",
+      "answer": "Every step, the model (by default Browser Use's hosted bu-2-0) reads the task, the page and the history and returns up to five actions. Code attempts the actions in order and can skip the rest of the batch.",
       "evidence": "browser_use/agent/service.py:1953"
     }
   ],
   "problems": [
     {
       "title": "A run can be reported successful when the model never said so",
-      "plain": "A program reads the success flag in the model's done call at the end of a run. If the model leaves the flag out, code records success. When the developer asks for a structured result, that field is hidden from the model, so such a run normally reads as successful unless the model sets it anyway. An open pull request in browser-use's tracker proposes a fix.",
+      "plain": "A program reads the success flag in the model's done call at the end of a run. If the model leaves the flag out, code records success. When the developer asks for a structured result, that field is hidden from the model, so such a run normally reads as successful unless the model sets it anyway. A pull request that proposed a fix (#6178) was closed without being merged in December 2026.",
       "evidence": [
         "browser_use/tools/views.py:100",
         "browser_use/tools/views.py:107-117"
       ],
       "verified": {
         "how": "re-read at pinned commit",
-        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-01; every sentence it found too wide was rewritten or removed, and every rewrite was checked again"
+        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-01; every sentence it found too wide was rewritten or removed, and every rewrite was checked again, and on 2026-12-30 for the sentences changed that day"
       },
       "upstream": {
-        "status": "fix-proposed",
+        "status": "already-tracked",
         "url": "https://github.com/browser-use/browser-use/pull/6178",
-        "checkedAt": "2026-11-15"
+        "checkedAt": "2026-12-30"
       }
     },
     {

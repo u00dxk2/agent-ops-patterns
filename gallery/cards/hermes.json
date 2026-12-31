@@ -8,7 +8,7 @@
     "mappedAt": "2026-11-03"
   },
   "fullMapUrl": "https://u00dxk2.github.io/agent-ops-patterns/gallery/hermes/",
-  "summary": "In Hermes Agent, on a normal step the configured main model proposes tool calls or a text answer; code checks an answer before accepting it and can send the model back, for example up to twice for a short reply that only announces a next step. Code applies the limits, among them a step allowance per turn, automatic compression as the prompt nears the window, and an optional time budget that can warn near the end but does not itself stop the run.",
+  "summary": "Describes Hermes Agent v0.22.7 (commit b200f5bc, 2026-11-03), not later versions. In Hermes Agent, on a normal step the configured main model proposes tool calls or a text answer; code checks an answer before accepting it and can send the model back, for example up to twice for a short reply that only announces a next step. Code applies the limits, among them a step allowance per turn, automatic compression as the prompt nears the window, and an optional time budget that can warn near the end but does not itself stop the run.",
   "judgments": [
     {
       "id": "A1",
@@ -31,7 +31,7 @@
       "stage": "limits-memory",
       "question": "Has this turn used up its step allowance?",
       "holder": "code",
-      "answer": "Code normally takes one step from the turn's allowance as each loop iteration starts. The cap is agent.max_turns: 500 in the config.yaml the installers seed, 150 after the recommended hermes setup, 90 after Blank Slate setup, and no cap with no finite value; a delegated child defaults to 250. At the cap the turn ends, apart from one granted grace call.",
+      "answer": "Code normally takes one step from the turn's allowance as each loop iteration starts. The cap is agent.max_turns: 500 in the config.yaml the installers seed, 150 after the recommended hermes setup, 90 after Blank Slate setup, and no cap with no finite value; a delegated child defaults to 250. At the cap the turn ends, apart from one granted grace call. In v1.1.2 the seeded config sets no cap, and a delegated child has none by default.",
       "evidence": "agent/turn_iteration_prep.py:408-416"
     },
     {
@@ -132,7 +132,7 @@
   ],
   "notChecked": "This card was taken from the published map of Hermes Agent at one commit and covers only decisions shown there; that map leaves out the desktop and terminal interfaces, packaging, and optional plugins that are off by default, except where they answer a question the agent asks, and no Hermes code was run to make this card.",
   "provenance": {
-    "mapEdition": "edition without a gap list or coverage figure, all 279 cards shown (published 2026-11-03)",
+    "mapEdition": "edition without a gap list or coverage figure, all 278 cards shown (published 2026-11-03)",
     "cardCommit": "f30224f0497d6741741e5e35fc3a7f3aac58dfdb",
     "method": "derived-from-full-map"
   }

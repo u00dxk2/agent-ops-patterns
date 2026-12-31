@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How opencode decides</title>
-<meta name="description" content="In opencode, the AI model chooses each next step, and a step normally ends the turn when it calls no local tool; plain code checks its tool calls, decides when older history is summarised, and decides from the agent's and session's rules whether an action runs, waits for you, or is refused. Nothing reads the final answer to check the work, and unless an agent sets a step limit, nothing caps how many steps a run takes.">
+<meta name="description" content="Describes opencode only at commit 0093fe57 (24 October 2026). In opencode, the AI model chooses each next step, and a step normally ends the turn when it calls no local tool; plain code checks its tool calls, decides when older history is summarised, and decides from the agent's and session's rules whether an action runs, waits for you, or is refused. Nothing reads the final answer to check the work, and unless an agent sets a step limit, nothing caps how many steps a run takes.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agent-ops-patterns">
 <meta property="og:title" content="How opencode decides">
-<meta property="og:description" content="In opencode, the AI model chooses each next step, and a step normally ends the turn when it calls no local tool; plain code checks its tool calls, decides when older history is summarised, and decides from the agent's and session's rules whether an action runs, waits for you, or is refused. Nothing reads the final answer to check the work, and unless an agent sets a step limit, nothing caps how many steps a run takes.">
+<meta property="og:description" content="Describes opencode only at commit 0093fe57 (24 October 2026). In opencode, the AI model chooses each next step, and a step normally ends the turn when it calls no local tool; plain code checks its tool calls, decides when older history is summarised, and decides from the agent's and session's rules whether an action runs, waits for you, or is refused. Nothing reads the final answer to check the work, and unless an agent sets a step limit, nothing caps how many steps a run takes.">
 <meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/opencode/card.html">
 <link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/opencode/card.html">
 <meta name="twitter:card" content="summary">
@@ -50,7 +50,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 
 <h1>How opencode decides</h1>
 
-<p class="summary">In opencode, the AI model chooses each next step, and a step normally ends the turn when it calls no local tool; plain code checks its tool calls, decides when older history is summarised, and decides from the agent's and session's rules whether an action runs, waits for you, or is refused. Nothing reads the final answer to check the work, and unless an agent sets a step limit, nothing caps how many steps a run takes.</p>
+<p class="summary">Describes opencode only at commit 0093fe57 (24 October 2026). In opencode, the AI model chooses each next step, and a step normally ends the turn when it calls no local tool; plain code checks its tool calls, decides when older history is summarised, and decides from the agent's and session's rules whether an action runs, waits for you, or is refused. Nothing reads the final answer to check the work, and unless an agent sets a step limit, nothing caps how many steps a run takes.</p>
 
 <p class="meta">From <a href="https://github.com/anomalyco/opencode"><code>anomalyco/opencode</code></a> at source version <a href="https://github.com/anomalyco/opencode/tree/0093fe5782766f180167efab86fb8fdb3c5b6a4a"><code>0093fe57</code></a>, mapped 2026-10-24. Each answer links the place in the code where that decision is made; the full map has the rest.</p>
 
@@ -58,17 +58,17 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 <ul class="judgments">
 <li class="j">
   <p class="q">Does an action run, wait for a person, or get refused?</p>
-  <p class="a"><span class="holder holder-code">Decided by plain code</span> Code merges the agent's rules with the session's rules; if the last matching rule for any resource is a deny, the action is refused. Otherwise the project's saved approvals are added, anything no rule matches waits for a person, and plugin hooks may still change the result.</p>
+  <p class="a"><span class="holder holder-code">Decided by plain code</span> Code merges the agent's rules with the session's rules; if the last matching rule for any resource is a deny, the action is refused. Otherwise the project's saved approvals are added, anything no rule matches waits for a person, and plugin hooks may still change the result. In v2.7.0 an organisation's policy can also refuse an action or make it wait for a person.</p>
   <p class="ev"><a href="https://github.com/anomalyco/opencode/blob/0093fe5782766f180167efab86fb8fdb3c5b6a4a/packages/core/src/permission.ts#L160-L176" title="packages/core/src/permission.ts:160-176"><code>permission.ts:160-176</code></a> · decision D1 in the full map</p>
 </li>
 <li class="j">
   <p class="q">In the terminal interface, who answers a request that waits for a person?</p>
-  <p class="a"><span class="holder holder-human">Decided by a person</span> You do: Allow once, Always allow (when the request offers it) or Reject. If the interface was started with --auto, --yolo or --dangerously-skip-permissions, or set to auto-accept, code answers &quot;once&quot; for you and no prompt is shown.</p>
+  <p class="a"><span class="holder holder-human">Decided by a person</span> You do: Allow once, Always allow (when the request offers it) or Reject. If the interface was started with --auto, --yolo or --dangerously-skip-permissions, or set to auto-accept, code answers &quot;once&quot; for you and no prompt is shown. In v2.7.0 you are still asked where an organisation's policy requires it.</p>
   <p class="ev"><a href="https://github.com/anomalyco/opencode/blob/0093fe5782766f180167efab86fb8fdb3c5b6a4a/packages/tui/src/routes/session/permission.tsx#L113-L266" title="packages/tui/src/routes/session/permission.tsx:113-266"><code>permission.tsx:113-266</code></a> · decision D12 in the full map</p>
 </li>
 <li class="j">
   <p class="q">In a headless opencode run, what happens to a request that would ask a person?</p>
-  <p class="a"><span class="holder holder-code">Decided by plain code</span> Code answers every such request in the run's own sessions. Without --auto it refuses with a message telling the model nobody can approve, and the model carries on (in the older compatibility mode the run stops instead); with --auto it allows each one once.</p>
+  <p class="a"><span class="holder holder-code">Decided by plain code</span> Code answers every such request in the run's own sessions. Without --auto it refuses with a message telling the model nobody can approve, and the model carries on (in the older compatibility mode the run stops instead); with --auto it allows each one once. In v2.7.0 --auto refuses requests an organisation's policy says a person must answer.</p>
   <p class="ev"><a href="https://github.com/anomalyco/opencode/blob/0093fe5782766f180167efab86fb8fdb3c5b6a4a/packages/cli/src/run/noninteractive.ts#L158-L186" title="packages/cli/src/run/noninteractive.ts:158-186"><code>noninteractive.ts:158-186</code></a> · decision D16 in the full map</p>
 </li>
 </ul>

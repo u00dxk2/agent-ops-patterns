@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How agno decides</title>
-<meta name="description" content="In an ordinary agno agent, the AI model decides at every turn whether to call tools or answer, and plain code by default runs each valid tool call it asks for without asking a person, unless the developer marked that tool or set a tool-call limit. The run normally ends when the model replies without asking for a tool, and by default nothing checks that answer, so even a reply cut off by the token limit is reported as completed.">
+<meta name="description" content="Describes agno just after v3.1.12 (commit 9153aacd, 2026-10-29), not later versions. In an ordinary agno agent, the AI model decides at every turn whether to call tools or answer, and plain code by default runs each valid tool call it asks for without asking a person, unless the developer marked that tool or set a tool-call limit. The run normally ends when the model replies without asking for a tool, and a reply cut off by the token limit can be reported as completed.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agent-ops-patterns">
 <meta property="og:title" content="How agno decides">
-<meta property="og:description" content="In an ordinary agno agent, the AI model decides at every turn whether to call tools or answer, and plain code by default runs each valid tool call it asks for without asking a person, unless the developer marked that tool or set a tool-call limit. The run normally ends when the model replies without asking for a tool, and by default nothing checks that answer, so even a reply cut off by the token limit is reported as completed.">
+<meta property="og:description" content="Describes agno just after v3.1.12 (commit 9153aacd, 2026-10-29), not later versions. In an ordinary agno agent, the AI model decides at every turn whether to call tools or answer, and plain code by default runs each valid tool call it asks for without asking a person, unless the developer marked that tool or set a tool-call limit. The run normally ends when the model replies without asking for a tool, and a reply cut off by the token limit can be reported as completed.">
 <meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/agno/card.html">
 <link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/agno/card.html">
 <meta name="twitter:card" content="summary">
@@ -50,7 +50,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 
 <h1>How agno decides</h1>
 
-<p class="summary">In an ordinary agno agent, the AI model decides at every turn whether to call tools or answer, and plain code by default runs each valid tool call it asks for without asking a person, unless the developer marked that tool or set a tool-call limit. The run normally ends when the model replies without asking for a tool, and by default nothing checks that answer, so even a reply cut off by the token limit is reported as completed.</p>
+<p class="summary">Describes agno just after v3.1.12 (commit 9153aacd, 2026-10-29), not later versions. In an ordinary agno agent, the AI model decides at every turn whether to call tools or answer, and plain code by default runs each valid tool call it asks for without asking a person, unless the developer marked that tool or set a tool-call limit. The run normally ends when the model replies without asking for a tool, and a reply cut off by the token limit can be reported as completed.</p>
 
 <p class="meta">From <a href="https://github.com/agno-agi/agno"><code>agno-agi/agno</code></a> at source version <a href="https://github.com/agno-agi/agno/tree/9153aacd83edf116a32ccd104bdcbd7358defaf2"><code>9153aacd</code></a>, mapped 2026-10-29. Each answer links the place in the code where that decision is made; the full map has the rest.</p>
 
@@ -58,7 +58,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 <ul class="judgments">
 <li class="j">
   <p class="q">May a tool call the model issued run, without a person being asked?</p>
-  <p class="a"><span class="holder holder-code">Decided by plain code</span> Yes, by default. Code runs each valid tool call the model makes, except calls past a tool-call limit the developer set; it pauses for a person only on tools the developer marked for confirmation, user input or external execution, or on the ask-the-person tools when those are added.</p>
+  <p class="a"><span class="holder holder-code">Decided by plain code</span> Yes, by default. Code runs each valid tool call the model makes, except calls past a tool-call limit the developer set; it pauses for a person only on tools the developer marked for confirmation, user input or external execution, or on the ask-the-person tools when those are added. In 3.3.7, enabling pause_on_elicitation lets an MCP InputRequiredResult pause the run.</p>
   <p class="ev"><a href="https://github.com/agno-agi/agno/blob/9153aacd83edf116a32ccd104bdcbd7358defaf2/libs/agno/agno/models/base.py#L2431-L2575" title="libs/agno/agno/models/base.py:2431-2575"><code>base.py:2431-2575</code></a> · decision D1 in the full map</p>
 </li>
 <li class="j">
@@ -87,7 +87,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 </li>
 <li class="j">
   <p class="q">Is the model's reply complete, or was it cut off or refused?</p>
-  <p class="a"><span class="holder holder-code">Decided by plain code</span> The shared run loop does not turn a reply cut off by the token limit, or refused, into anything but a completed run: whatever text came back is the answer. Some provider adapters log a warning.</p>
+  <p class="a"><span class="holder holder-code">Decided by plain code</span> The shared run loop does not check for a reply cut off by the token limit, or refused: partial text an adapter returns normally can be the answer of a run reported completed. Some provider adapters log a warning.</p>
   <p class="ev"><a href="https://github.com/agno-agi/agno/blob/9153aacd83edf116a32ccd104bdcbd7358defaf2/libs/agno/agno/models/base.py#L873-L874" title="libs/agno/agno/models/base.py:873-874"><code>base.py:873-874</code></a> · decision E10 in the full map</p>
 </li>
 </ul>
@@ -133,10 +133,10 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 <h2>Three problems in the code</h2>
 <ol class="problems">
 <li class="p">
-  <h3>1. A reply cut off by the token limit is reported as completed</h3>
-  <p>The run ends as soon as the model replies without asking for a tool, and the shared run loop does not look at why the model stopped (some provider adapters only log a warning). So an answer cut short by the output-token limit, or refused, comes back as the answer with the run marked completed, and the caller cannot tell it from a finished one. An open pull request proposes reporting the provider's stop reason.</p>
+  <h3>1. A reply cut off by the token limit can be reported as completed</h3>
+  <p>A reply with no tool calls ends the shared model loop, which does not look at why the model stopped (some provider adapters log a warning). So an answer cut short by the output-token limit can come back as the answer with the run marked completed. An open pull request proposes reporting the provider's stop reason.</p>
   <p class="status">Reported; a fix is proposed, not merged (<a href="https://github.com/agno-agi/agno/pull/8630">#8630</a>), checked 2026-11-15.</p>
-  <p class="ev">Where: <a href="https://github.com/agno-agi/agno/blob/9153aacd83edf116a32ccd104bdcbd7358defaf2/libs/agno/agno/models/base.py#L873-L874" title="libs/agno/agno/models/base.py:873-874"><code>base.py:873-874</code></a>, <a href="https://github.com/agno-agi/agno/blob/9153aacd83edf116a32ccd104bdcbd7358defaf2/libs/agno/agno/agent/_run.py#L665" title="libs/agno/agno/agent/_run.py:665"><code>_run.py:665</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-01; every sentence it found too wide was rewritten or removed, and every rewrite was checked again.</p>
+  <p class="ev">Where: <a href="https://github.com/agno-agi/agno/blob/9153aacd83edf116a32ccd104bdcbd7358defaf2/libs/agno/agno/models/base.py#L873-L874" title="libs/agno/agno/models/base.py:873-874"><code>base.py:873-874</code></a>, <a href="https://github.com/agno-agi/agno/blob/9153aacd83edf116a32ccd104bdcbd7358defaf2/libs/agno/agno/agent/_run.py#L665" title="libs/agno/agno/agent/_run.py:665"><code>_run.py:665</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-01; every sentence it found too wide was rewritten or removed, and every rewrite was checked again, and on 2026-12-30 for the sentences changed that day, some of them then narrowed as it asked.</p>
 </li>
 <li class="p">
   <h3>2. A structured answer that does not parse still counts as success</h3>

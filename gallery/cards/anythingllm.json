@@ -8,7 +8,7 @@
     "mappedAt": "2026-10-15"
   },
   "fullMapUrl": "https://u00dxk2.github.io/agent-ops-patterns/gallery/anythingllm/",
-  "summary": "In AnythingLLM, plain code routes each message, gathers what the model sees and cuts it down to fit, while the AI model picks the agent's tools and decides when the agent is done: its first reply without a tool call is the answer. In web chat a person is asked before some tool actions, but MCP tool calls run without asking anyone.",
+  "summary": "Describes AnythingLLM just after v1.18.0 (commit d7d68e75, 2026-10-15), not later versions. In AnythingLLM, plain code routes each message, gathers what the model sees and cuts it down to fit, while the AI model picks the agent's tools and decides when the agent is done: its first reply without a tool call is the answer. In web chat a person is asked before some tool actions, but MCP tool calls run without asking anyone.",
   "judgments": [
     {
       "id": "A3",
@@ -110,15 +110,15 @@
       }
     },
     {
-      "title": "The agent does not use the workspace's chat history setting",
-      "plain": "A workspace's chat history setting decides how much earlier conversation plain chat sends (at the commit this card read, 20 when it is unset or zero; a pull request merged on 2026-11-04 changed how a limit of 0 is handled in chat). The agent does not read it: it always starts with the newest 20 saved exchanges, so a workspace set to send less, or more, gets 20 in agent mode.",
+      "title": "The agent did not use the workspace's chat history setting (v1.21.0 does)",
+      "plain": "A workspace's chat history setting decides how much earlier conversation plain chat sends (at the commit this card read, 20 when it is unset or zero; a pull request merged on 2026-11-04 changed how a limit of 0 is handled in chat). At that commit the agent did not read it and asked for up to 20 saved exchanges, newest first. v1.21.0 reads it.",
       "evidence": [
         "server/utils/agents/index.js:908",
         "server/utils/agents/index.js:89-102"
       ],
       "verified": {
         "how": "re-read at pinned commit",
-        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-01; every sentence it found too wide was rewritten or removed, and every rewrite was checked again, and on 2026-11-08 for the sentence changed after a tracker search"
+        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-01; every sentence it found too wide was rewritten or removed, and every rewrite was checked again, and on 2026-11-08 for the sentence changed after a tracker search, and on 2026-12-30 for the sentences changed that day, some of them then narrowed as it asked"
       },
       "upstream": {
         "status": "not-filed",
@@ -128,15 +128,16 @@
     },
     {
       "title": "Chats are marked as processed for memory even when the memory pass did not run",
-      "plain": "Every 3 hours by default, a background job reads a person's recent chats to pick out facts worth remembering. Once a group of chats passes the first two checks it is marked processed whatever happened, so if the model call fails or no model is set up, the job does not come back to those chats on its next run. Only the latest 20 are read, so in a larger group the older chats are marked processed without being read.",
+      "plain": "Every 3 hours by default, a background job reads a person's recent chats to pick out facts worth remembering. Once a group of chats passes the first two checks the job tries to mark it processed, even if the model call fails or no model is set up. Chats marked processed do not by themselves start another pass. Only the latest 20 are read, so in a larger group the older chats are marked processed without being read.",
       "evidence": [
+        "server/jobs/extract-memories.js:69-74",
         "server/jobs/extract-memories.js:178-182",
         "server/jobs/extract-memories.js:34-38",
         "server/jobs/helpers/memory-extraction-utils.js:83-88"
       ],
       "verified": {
         "how": "re-read at pinned commit",
-        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-01; every sentence it found too wide was rewritten or removed, and every rewrite was checked again"
+        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-01; every sentence it found too wide was rewritten or removed, and every rewrite was checked again, and on 2026-12-30 for the sentences changed that day"
       },
       "upstream": {
         "status": "not-filed",

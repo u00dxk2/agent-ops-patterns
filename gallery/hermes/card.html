@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Hermes Agent decides</title>
-<meta name="description" content="In Hermes Agent, on a normal step the configured main model proposes tool calls or a text answer; code checks an answer before accepting it and can send the model back, for example up to twice for a short reply that only announces a next step. Code applies the limits, among them a step allowance per turn, automatic compression as the prompt nears the window, and an optional time budget that can warn near the end but does not itself stop the run.">
+<meta name="description" content="Describes Hermes Agent v0.22.7 (commit b200f5bc, 2026-11-03), not later versions. In Hermes Agent, on a normal step the configured main model proposes tool calls or a text answer; code checks an answer before accepting it and can send the model back, for example up to twice for a short reply that only announces a next step. Code applies the limits, among them a step allowance per turn, automatic compression as the prompt nears the window, and an optional time budget that can warn near the end but does not itself stop the run.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agent-ops-patterns">
 <meta property="og:title" content="How Hermes Agent decides">
-<meta property="og:description" content="In Hermes Agent, on a normal step the configured main model proposes tool calls or a text answer; code checks an answer before accepting it and can send the model back, for example up to twice for a short reply that only announces a next step. Code applies the limits, among them a step allowance per turn, automatic compression as the prompt nears the window, and an optional time budget that can warn near the end but does not itself stop the run.">
+<meta property="og:description" content="Describes Hermes Agent v0.22.7 (commit b200f5bc, 2026-11-03), not later versions. In Hermes Agent, on a normal step the configured main model proposes tool calls or a text answer; code checks an answer before accepting it and can send the model back, for example up to twice for a short reply that only announces a next step. Code applies the limits, among them a step allowance per turn, automatic compression as the prompt nears the window, and an optional time budget that can warn near the end but does not itself stop the run.">
 <meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/hermes/card.html">
 <link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/hermes/card.html">
 <meta name="twitter:card" content="summary">
@@ -50,7 +50,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 
 <h1>How Hermes Agent decides</h1>
 
-<p class="summary">In Hermes Agent, on a normal step the configured main model proposes tool calls or a text answer; code checks an answer before accepting it and can send the model back, for example up to twice for a short reply that only announces a next step. Code applies the limits, among them a step allowance per turn, automatic compression as the prompt nears the window, and an optional time budget that can warn near the end but does not itself stop the run.</p>
+<p class="summary">Describes Hermes Agent v0.22.7 (commit b200f5bc, 2026-11-03), not later versions. In Hermes Agent, on a normal step the configured main model proposes tool calls or a text answer; code checks an answer before accepting it and can send the model back, for example up to twice for a short reply that only announces a next step. Code applies the limits, among them a step allowance per turn, automatic compression as the prompt nears the window, and an optional time budget that can warn near the end but does not itself stop the run.</p>
 
 <p class="meta">From <a href="https://github.com/NousResearch/hermes-agent"><code>NousResearch/hermes-agent</code></a> at source version <a href="https://github.com/NousResearch/hermes-agent/tree/b200f5bc60e31588ba2cb60e288029c4a54ba5fa"><code>b200f5bc</code></a>, mapped 2026-11-03. Each answer links the place in the code where that decision is made; the full map has the rest.</p>
 
@@ -76,7 +76,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 <ul class="judgments">
 <li class="j">
   <p class="q">Has this turn used up its step allowance?</p>
-  <p class="a"><span class="holder holder-code">Decided by plain code</span> Code normally takes one step from the turn's allowance as each loop iteration starts. The cap is agent.max_turns: 500 in the config.yaml the installers seed, 150 after the recommended hermes setup, 90 after Blank Slate setup, and no cap with no finite value; a delegated child defaults to 250. At the cap the turn ends, apart from one granted grace call.</p>
+  <p class="a"><span class="holder holder-code">Decided by plain code</span> Code normally takes one step from the turn's allowance as each loop iteration starts. The cap is agent.max_turns: 500 in the config.yaml the installers seed, 150 after the recommended hermes setup, 90 after Blank Slate setup, and no cap with no finite value; a delegated child defaults to 250. At the cap the turn ends, apart from one granted grace call. In v1.1.2 the seeded config sets no cap, and a delegated child has none by default.</p>
   <p class="ev"><a href="https://github.com/NousResearch/hermes-agent/blob/b200f5bc60e31588ba2cb60e288029c4a54ba5fa/agent/turn_iteration_prep.py#L408-L416" title="agent/turn_iteration_prep.py:408-416"><code>turn_iteration_prep.py:408-416</code></a> · decision F1 in the full map</p>
 </li>
 <li class="j">
@@ -135,7 +135,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 <a class="full" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/hermes/">See the full map →</a>
 
 <p class="meta">This card was taken from the published map of Hermes Agent at one commit and covers only decisions shown there; that map leaves out the desktop and terminal interfaces, packaging, and optional plugins that are off by default, except where they answer a question the agent asks, and no Hermes code was run to make this card.</p>
-<p class="meta">Map: edition without a gap list or coverage figure, all 279 cards shown (published 2026-11-03) · taken from the full map · card data: <a href="https://github.com/u00dxk2/agent-ops-patterns/blob/main/gallery/cards/hermes.json"><code>gallery/cards/hermes.json</code></a>. Found something wrong? Use the <a href="https://github.com/u00dxk2/agent-ops-patterns/issues/new?template=map-correction.yml">correction form</a>.</p>
+<p class="meta">Map: edition without a gap list or coverage figure, all 278 cards shown (published 2026-11-03) · taken from the full map · card data: <a href="https://github.com/u00dxk2/agent-ops-patterns/blob/main/gallery/cards/hermes.json"><code>gallery/cards/hermes.json</code></a>. Found something wrong? Use the <a href="https://github.com/u00dxk2/agent-ops-patterns/issues/new?template=map-correction.yml">correction form</a>.</p>
 
 </main>
 </body>

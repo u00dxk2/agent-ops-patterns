@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Cline decides</title>
-<meta name="description" content="In an ordinary Cline session, plain code runs the work and sets its limits, and the AI model decides when the task is done. By default the model also writes the summary that replaces older history, and in interactive command-line plan mode it decides when to start acting on the plan.">
+<meta name="description" content="Describes Cline just after v4.1.26 and CLI 3.0.74 (commit d19f176b, 2026-11-02), not later versions. In an ordinary Cline session, plain code runs the work and sets its limits, and the AI model decides when the task is done. By default the model also writes the summary that replaces older history, and in interactive command-line plan mode it decides when to start acting on the plan.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agent-ops-patterns">
 <meta property="og:title" content="How Cline decides">
-<meta property="og:description" content="In an ordinary Cline session, plain code runs the work and sets its limits, and the AI model decides when the task is done. By default the model also writes the summary that replaces older history, and in interactive command-line plan mode it decides when to start acting on the plan.">
+<meta property="og:description" content="Describes Cline just after v4.1.26 and CLI 3.0.74 (commit d19f176b, 2026-11-02), not later versions. In an ordinary Cline session, plain code runs the work and sets its limits, and the AI model decides when the task is done. By default the model also writes the summary that replaces older history, and in interactive command-line plan mode it decides when to start acting on the plan.">
 <meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/cline/card.html">
 <link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/cline/card.html">
 <meta name="twitter:card" content="summary">
@@ -50,7 +50,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 
 <h1>How Cline decides</h1>
 
-<p class="summary">In an ordinary Cline session, plain code runs the work and sets its limits, and the AI model decides when the task is done. By default the model also writes the summary that replaces older history, and in interactive command-line plan mode it decides when to start acting on the plan.</p>
+<p class="summary">Describes Cline just after v4.1.26 and CLI 3.0.74 (commit d19f176b, 2026-11-02), not later versions. In an ordinary Cline session, plain code runs the work and sets its limits, and the AI model decides when the task is done. By default the model also writes the summary that replaces older history, and in interactive command-line plan mode it decides when to start acting on the plan.</p>
 
 <p class="meta">From <a href="https://github.com/cline/cline"><code>cline/cline</code></a> at source version <a href="https://github.com/cline/cline/tree/d19f176b6e4eab8f8f44f5f4649b085479b47b94"><code>d19f176b</code></a>, mapped 2026-11-02. Each answer links the place in the code where that decision is made; the full map has the rest.</p>
 
@@ -58,7 +58,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 <ul class="judgments">
 <li class="j">
   <p class="q">On the command line, do tool calls run without asking you?</p>
-  <p class="a"><span class="holder holder-code">Decided by plain code</span> By default, yes. At startup code sets one policy for all tools from the --auto-approve or --yolo flag if given, else your saved setting, else on, so out of the box tool calls run without asking, in ordinary sessions as well as yolo mode.</p>
+  <p class="a"><span class="holder holder-code">Decided by plain code</span> By default, yes. At startup code sets one policy for all tools from the --auto-approve or --yolo flag if given, else your saved setting, else on, so out of the box tool calls run without asking, in ordinary sessions as well as yolo mode. In CLI 3.0.77 a normal session also needs the folder to be trusted, or CLINE_TRUST_WORKSPACE=1.</p>
   <p class="ev"><a href="https://github.com/cline/cline/blob/d19f176b6e4eab8f8f44f5f4649b085479b47b94/apps/cli/src/main.ts#L885-L895" title="apps/cli/src/main.ts:885-895"><code>main.ts:885-895</code></a> · decision D4 in the full map</p>
 </li>
 </ul>
@@ -120,9 +120,9 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 </li>
 <li class="p">
   <h3>2. A file edit that timed out can still be written</h3>
-  <p>File edits are given a time limit, but reaching it only tells the model the edit failed; the edit itself is not stopped. So the model can be told an edit timed out while the change still lands in the file. An open report in Cline's tracker describes the same outcome in VS Code: a timeout reported after the write had landed.</p>
-  <p class="status">Already tracked upstream (<a href="https://github.com/cline/cline/issues/13267">#13267</a>), checked 2026-11-15.</p>
-  <p class="ev">Where: <a href="https://github.com/cline/cline/blob/d19f176b6e4eab8f8f44f5f4649b085479b47b94/sdk/packages/core/src/extensions/tools/definitions.ts#L745-L749" title="sdk/packages/core/src/extensions/tools/definitions.ts:745-749"><code>definitions.ts:745-749</code></a>, <a href="https://github.com/cline/cline/blob/d19f176b6e4eab8f8f44f5f4649b085479b47b94/sdk/packages/core/src/extensions/tools/helpers.ts#L49-L60" title="sdk/packages/core/src/extensions/tools/helpers.ts:49-60"><code>helpers.ts:49-60</code></a>, <a href="https://github.com/cline/cline/blob/d19f176b6e4eab8f8f44f5f4649b085479b47b94/sdk/packages/core/src/extensions/tools/executors/editor.ts#L230-L267" title="sdk/packages/core/src/extensions/tools/executors/editor.ts:230-267"><code>editor.ts:230-267</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in four rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded.</p>
+  <p>File edits are given a time limit, but reaching it only tells the model the edit failed; the edit itself is not stopped. So the model can be told an edit timed out while the change still lands in the file. A report in Cline's tracker, closed as not planned in November 2026, describes the same outcome in VS Code: a timeout reported after the write had landed.</p>
+  <p class="status">Already tracked upstream (<a href="https://github.com/cline/cline/issues/13267">#13267</a>), checked 2026-12-30.</p>
+  <p class="ev">Where: <a href="https://github.com/cline/cline/blob/d19f176b6e4eab8f8f44f5f4649b085479b47b94/sdk/packages/core/src/extensions/tools/definitions.ts#L745-L749" title="sdk/packages/core/src/extensions/tools/definitions.ts:745-749"><code>definitions.ts:745-749</code></a>, <a href="https://github.com/cline/cline/blob/d19f176b6e4eab8f8f44f5f4649b085479b47b94/sdk/packages/core/src/extensions/tools/helpers.ts#L49-L60" title="sdk/packages/core/src/extensions/tools/helpers.ts:49-60"><code>helpers.ts:49-60</code></a>, <a href="https://github.com/cline/cline/blob/d19f176b6e4eab8f8f44f5f4649b085479b47b94/sdk/packages/core/src/extensions/tools/executors/editor.ts#L230-L267" title="sdk/packages/core/src/extensions/tools/executors/editor.ts:230-267"><code>editor.ts:230-267</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in four rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded, and on 2026-12-30 for the sentences changed that day.</p>
 </li>
 <li class="p">
   <h3>3. A cut-off summary is used as if it were complete</h3>

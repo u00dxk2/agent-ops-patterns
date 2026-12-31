@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How goose decides</title>
-<meta name="description" content="In an ordinary goose session, plain code runs a fixed list of steps around the AI model's calls, and a plain text reply with no tool request ends the turn when nothing else is set up. A goal (/goal or /grind), a recipe's checks or required output, or a plugin's stop hook can each cause more work before the turn ends.">
+<meta name="description" content="Describes goose only at commit cfb67d72 (2 November 2026). In an ordinary goose session, plain code runs a fixed list of steps around the AI model's calls, and a plain text reply with no tool request ends the turn when nothing else is set up. A goal (/goal or /grind), a recipe's checks or required output, or a plugin's stop hook can each cause more work before the turn ends.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agent-ops-patterns">
 <meta property="og:title" content="How goose decides">
-<meta property="og:description" content="In an ordinary goose session, plain code runs a fixed list of steps around the AI model's calls, and a plain text reply with no tool request ends the turn when nothing else is set up. A goal (/goal or /grind), a recipe's checks or required output, or a plugin's stop hook can each cause more work before the turn ends.">
+<meta property="og:description" content="Describes goose only at commit cfb67d72 (2 November 2026). In an ordinary goose session, plain code runs a fixed list of steps around the AI model's calls, and a plain text reply with no tool request ends the turn when nothing else is set up. A goal (/goal or /grind), a recipe's checks or required output, or a plugin's stop hook can each cause more work before the turn ends.">
 <meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/goose/card.html">
 <link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/goose/card.html">
 <meta name="twitter:card" content="summary">
@@ -50,7 +50,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 
 <h1>How goose decides</h1>
 
-<p class="summary">In an ordinary goose session, plain code runs a fixed list of steps around the AI model's calls, and a plain text reply with no tool request ends the turn when nothing else is set up. A goal (/goal or /grind), a recipe's checks or required output, or a plugin's stop hook can each cause more work before the turn ends.</p>
+<p class="summary">Describes goose only at commit cfb67d72 (2 November 2026). In an ordinary goose session, plain code runs a fixed list of steps around the AI model's calls, and a plain text reply with no tool request ends the turn when nothing else is set up. A goal (/goal or /grind), a recipe's checks or required output, or a plugin's stop hook can each cause more work before the turn ends.</p>
 
 <p class="meta">From <a href="https://github.com/aaif-goose/goose"><code>aaif-goose/goose</code></a> at source version <a href="https://github.com/aaif-goose/goose/tree/cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87"><code>cfb67d72</code></a>, mapped 2026-11-02. Each answer links the place in the code where that decision is made; the full map has the rest.</p>
 
@@ -63,7 +63,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 </li>
 <li class="j">
   <p class="q">If a review pass or check crashed or returned garbage, does the review say so?</p>
-  <p class="a"><span class="holder holder-code">Decided by plain code</span> On goose review's default path, a failed check or per-file pass adds no findings and a warning on stderr. If the review otherwise completes, it prints the findings that pass the severity floor and exits successfully.</p>
+  <p class="a"><span class="holder holder-code">Decided by plain code</span> On goose review's default path, a failed check or per-file pass adds no findings and a warning on stderr. v1.60.0 removed goose review. If the review otherwise completes, it prints the findings that pass the severity floor and exits successfully.</p>
   <p class="ev"><a href="https://github.com/aaif-goose/goose/blob/cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87/crates/goose-cli/src/commands/review/orchestrator.rs#L133-L150" title="crates/goose-cli/src/commands/review/orchestrator.rs:133-150"><code>orchestrator.rs:133-150</code></a> · decision G10 in the full map</p>
 </li>
 <li class="j">
@@ -126,9 +126,9 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 </li>
 <li class="p">
   <h3>2. By default, a failed review check still exits successfully</h3>
-  <p>On goose review's default path, a check or per-file pass that fails, panics or returns output that cannot be parsed adds no findings and prints a warning on stderr. If the review otherwise completes it exits successfully, with nothing on stdout or in the exit status to mark the failed check.</p>
+  <p>On goose review's default path, a check or per-file pass that fails, panics or returns output that cannot be parsed adds no findings and prints a warning on stderr. If the review otherwise completes it exits successfully, with nothing on stdout or in the exit status to mark the failed check. v1.60.0 removed the command.</p>
   <p class="status">No tracker issue found, checked 2026-11-08.</p>
-  <p class="ev">Where: <a href="https://github.com/aaif-goose/goose/blob/cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87/crates/goose-cli/src/commands/review/orchestrator.rs#L124-L150" title="crates/goose-cli/src/commands/review/orchestrator.rs:124-150"><code>orchestrator.rs:124-150</code></a>, <a href="https://github.com/aaif-goose/goose/blob/cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87/crates/goose-cli/src/commands/review/orchestrator.rs#L353-L389" title="crates/goose-cli/src/commands/review/orchestrator.rs:353-389"><code>orchestrator.rs:353-389</code></a>, <a href="https://github.com/aaif-goose/goose/blob/cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87/crates/goose-cli/src/commands/review/handler.rs#L246-L272" title="crates/goose-cli/src/commands/review/handler.rs:246-272"><code>handler.rs:246-272</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in four rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded.</p>
+  <p class="ev">Where: <a href="https://github.com/aaif-goose/goose/blob/cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87/crates/goose-cli/src/commands/review/orchestrator.rs#L124-L150" title="crates/goose-cli/src/commands/review/orchestrator.rs:124-150"><code>orchestrator.rs:124-150</code></a>, <a href="https://github.com/aaif-goose/goose/blob/cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87/crates/goose-cli/src/commands/review/orchestrator.rs#L353-L389" title="crates/goose-cli/src/commands/review/orchestrator.rs:353-389"><code>orchestrator.rs:353-389</code></a>, <a href="https://github.com/aaif-goose/goose/blob/cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87/crates/goose-cli/src/commands/review/handler.rs#L246-L272" title="crates/goose-cli/src/commands/review/handler.rs:246-272"><code>handler.rs:246-272</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in four rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded, and on 2026-12-30 for the sentences changed that day.</p>
 </li>
 <li class="p">
   <h3>3. No code reads a verdict on a /goal</h3>

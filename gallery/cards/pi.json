@@ -8,7 +8,7 @@
     "mappedAt": "2026-10-28"
   },
   "fullMapUrl": "https://u00dxk2.github.io/agent-ops-patterns/gallery/pi/",
-  "summary": "In pi, the AI model chooses each next step and ends the run by replying without asking to use a tool; plain code checks and runs the tool calls but adds no check of its own that the work was done. By pi's stated design nobody is asked before a tool call runs unless an installed extension blocks it, and a shell command has no time limit unless the model sets one.",
+  "summary": "Describes pi between v1.4.0 and v1.5.0 (commit 1ce44bed, 2026-10-28), not later versions. In pi, the AI model chooses each next step and ends the run by replying without asking to use a tool; plain code checks and runs the tool calls but adds no check of its own that the work was done. By pi's stated design nobody is asked before a tool call runs unless an installed extension blocks it, and a shell command has no time limit unless the model sets one.",
   "judgments": [
     {
       "id": "D1",
@@ -126,14 +126,14 @@
     },
     {
       "title": "Cut-down output from your own shell command can be marked as not cut",
-      "plain": "When you run a command yourself with !, pi keeps only the tail of a long output. After older output has been dropped, the flag that says the output was cut can still read false. A pull request merged on 2026-11-04, after the commit this card read, tracks the discarded output and includes that in the flag it returns.",
+      "plain": "When you run a command yourself with !, pi keeps only the tail of a long output. At the commit this card read, the flag that says the output was cut could still read false after older output had been dropped. Release 1.5.1 fixed this.",
       "evidence": [
         "packages/coding-agent/src/core/bash-executor.ts:92-98",
         "packages/coding-agent/src/core/bash-executor.ts:131-143"
       ],
       "verified": {
         "how": "re-read at pinned commit",
-        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only), on 2026-11-01 for the original sentences, where every sentence it found too wide was rewritten or removed and every rewrite was checked again, and on 2026-11-08 for the sentence about the 2026-11-04 merge"
+        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only), on 2026-11-01 for the original sentences, where every sentence it found too wide was rewritten or removed and every rewrite was checked again, and on 2026-11-08 for the sentence about the 2026-11-04 merge, and on 2026-12-30 for the sentences changed that day"
       },
       "upstream": {
         "status": "fixed",

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How pi decides</title>
-<meta name="description" content="In pi, the AI model chooses each next step and ends the run by replying without asking to use a tool; plain code checks and runs the tool calls but adds no check of its own that the work was done. By pi's stated design nobody is asked before a tool call runs unless an installed extension blocks it, and a shell command has no time limit unless the model sets one.">
+<meta name="description" content="Describes pi between v1.4.0 and v1.5.0 (commit 1ce44bed, 2026-10-28), not later versions. In pi, the AI model chooses each next step and ends the run by replying without asking to use a tool; plain code checks and runs the tool calls but adds no check of its own that the work was done. By pi's stated design nobody is asked before a tool call runs unless an installed extension blocks it, and a shell command has no time limit unless the model sets one.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agent-ops-patterns">
 <meta property="og:title" content="How pi decides">
-<meta property="og:description" content="In pi, the AI model chooses each next step and ends the run by replying without asking to use a tool; plain code checks and runs the tool calls but adds no check of its own that the work was done. By pi's stated design nobody is asked before a tool call runs unless an installed extension blocks it, and a shell command has no time limit unless the model sets one.">
+<meta property="og:description" content="Describes pi between v1.4.0 and v1.5.0 (commit 1ce44bed, 2026-10-28), not later versions. In pi, the AI model chooses each next step and ends the run by replying without asking to use a tool; plain code checks and runs the tool calls but adds no check of its own that the work was done. By pi's stated design nobody is asked before a tool call runs unless an installed extension blocks it, and a shell command has no time limit unless the model sets one.">
 <meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/pi/card.html">
 <link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/pi/card.html">
 <meta name="twitter:card" content="summary">
@@ -50,7 +50,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 
 <h1>How pi decides</h1>
 
-<p class="summary">In pi, the AI model chooses each next step and ends the run by replying without asking to use a tool; plain code checks and runs the tool calls but adds no check of its own that the work was done. By pi's stated design nobody is asked before a tool call runs unless an installed extension blocks it, and a shell command has no time limit unless the model sets one.</p>
+<p class="summary">Describes pi between v1.4.0 and v1.5.0 (commit 1ce44bed, 2026-10-28), not later versions. In pi, the AI model chooses each next step and ends the run by replying without asking to use a tool; plain code checks and runs the tool calls but adds no check of its own that the work was done. By pi's stated design nobody is asked before a tool call runs unless an installed extension blocks it, and a shell command has no time limit unless the model sets one.</p>
 
 <p class="meta">From <a href="https://github.com/earendil-works/pi"><code>earendil-works/pi</code></a> at source version <a href="https://github.com/earendil-works/pi/tree/1ce44bedebc66acde3579425ba16bc318c9b9270"><code>1ce44bed</code></a>, mapped 2026-10-28. Each answer links the place in the code where that decision is made; the full map has the rest.</p>
 
@@ -140,9 +140,9 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 </li>
 <li class="p">
   <h3>2. Cut-down output from your own shell command can be marked as not cut</h3>
-  <p>When you run a command yourself with !, pi keeps only the tail of a long output. After older output has been dropped, the flag that says the output was cut can still read false. A pull request merged on 2026-11-04, after the commit this card read, tracks the discarded output and includes that in the flag it returns.</p>
+  <p>When you run a command yourself with !, pi keeps only the tail of a long output. At the commit this card read, the flag that says the output was cut could still read false after older output had been dropped. Release 1.5.1 fixed this.</p>
   <p class="status">Fixed upstream (<a href="https://github.com/earendil-works/pi/pull/10165">#10165</a>), checked 2026-11-15.</p>
-  <p class="ev">Where: <a href="https://github.com/earendil-works/pi/blob/1ce44bedebc66acde3579425ba16bc318c9b9270/packages/coding-agent/src/core/bash-executor.ts#L92-L98" title="packages/coding-agent/src/core/bash-executor.ts:92-98"><code>bash-executor.ts:92-98</code></a>, <a href="https://github.com/earendil-works/pi/blob/1ce44bedebc66acde3579425ba16bc318c9b9270/packages/coding-agent/src/core/bash-executor.ts#L131-L143" title="packages/coding-agent/src/core/bash-executor.ts:131-143"><code>bash-executor.ts:131-143</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only), on 2026-11-01 for the original sentences, where every sentence it found too wide was rewritten or removed and every rewrite was checked again, and on 2026-11-08 for the sentence about the 2026-11-04 merge.</p>
+  <p class="ev">Where: <a href="https://github.com/earendil-works/pi/blob/1ce44bedebc66acde3579425ba16bc318c9b9270/packages/coding-agent/src/core/bash-executor.ts#L92-L98" title="packages/coding-agent/src/core/bash-executor.ts:92-98"><code>bash-executor.ts:92-98</code></a>, <a href="https://github.com/earendil-works/pi/blob/1ce44bedebc66acde3579425ba16bc318c9b9270/packages/coding-agent/src/core/bash-executor.ts#L131-L143" title="packages/coding-agent/src/core/bash-executor.ts:131-143"><code>bash-executor.ts:131-143</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only), on 2026-11-01 for the original sentences, where every sentence it found too wide was rewritten or removed and every rewrite was checked again, and on 2026-11-08 for the sentence about the 2026-11-04 merge, and on 2026-12-30 for the sentences changed that day.</p>
 </li>
 <li class="p">
   <h3>3. A &quot;too long&quot; error in unfamiliar wording is not recognized</h3>

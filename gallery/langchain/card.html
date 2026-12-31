@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How LangChain decides</title>
-<meta name="description" content="In the ordinary tool loop of an agent built with LangChain's create_agent, the model decides when it is finished: a reply that asks for no tool ends the run, and nothing checks that reply. By default nothing trims the conversation; call limits and summarization are middleware the developer adds.">
+<meta name="description" content="Describes LangChain just after 1.4.8 (commit efebcf50, 2026-11-02) and LangGraph just after 1.2.19 (commit ee3c043b, 2026-11-01), not later versions. In the ordinary tool loop of an agent built with LangChain's create_agent, the model decides when it is finished: a reply that asks for no tool ends the run, and nothing checks that reply. By default nothing trims the conversation; call limits and summarization are middleware the developer adds.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agent-ops-patterns">
 <meta property="og:title" content="How LangChain decides">
-<meta property="og:description" content="In the ordinary tool loop of an agent built with LangChain's create_agent, the model decides when it is finished: a reply that asks for no tool ends the run, and nothing checks that reply. By default nothing trims the conversation; call limits and summarization are middleware the developer adds.">
+<meta property="og:description" content="Describes LangChain just after 1.4.8 (commit efebcf50, 2026-11-02) and LangGraph just after 1.2.19 (commit ee3c043b, 2026-11-01), not later versions. In the ordinary tool loop of an agent built with LangChain's create_agent, the model decides when it is finished: a reply that asks for no tool ends the run, and nothing checks that reply. By default nothing trims the conversation; call limits and summarization are middleware the developer adds.">
 <meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/langchain/card.html">
 <link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/langchain/card.html">
 <meta name="twitter:card" content="summary">
@@ -50,7 +50,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 
 <h1>How LangChain decides</h1>
 
-<p class="summary">In the ordinary tool loop of an agent built with LangChain's create_agent, the model decides when it is finished: a reply that asks for no tool ends the run, and nothing checks that reply. By default nothing trims the conversation; call limits and summarization are middleware the developer adds.</p>
+<p class="summary">Describes LangChain just after 1.4.8 (commit efebcf50, 2026-11-02) and LangGraph just after 1.2.19 (commit ee3c043b, 2026-11-01), not later versions. In the ordinary tool loop of an agent built with LangChain's create_agent, the model decides when it is finished: a reply that asks for no tool ends the run, and nothing checks that reply. By default nothing trims the conversation; call limits and summarization are middleware the developer adds.</p>
 
 <p class="meta">From <a href="https://github.com/langchain-ai/langchain"><code>langchain-ai/langchain</code></a> at source version <a href="https://github.com/langchain-ai/langchain/tree/efebcf50fb72d2502415f67297bc183633e378db"><code>efebcf50</code></a>, mapped 2026-11-02. Each answer links the place in the code where that decision is made; the full map has the rest.</p>
 

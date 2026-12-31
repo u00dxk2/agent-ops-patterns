@@ -8,7 +8,7 @@
     "mappedAt": "2026-11-02"
   },
   "fullMapUrl": "https://u00dxk2.github.io/agent-ops-patterns/gallery/deer-flow/",
-  "summary": "In DeerFlow, a lead AI model does the work through tool calls and, when sub-agents are switched on (the web app does this only in its Ultra mode), can hand tasks to them; a run normally ends when that model replies without asking for a tool, and plain code can also remove tool calls to bring it to a close. When a thread has an active /goal, a separate model call can judge whether the conversation shows the goal was met, though some conditions stand the goal down without that call.",
+  "summary": "Describes DeerFlow 2.3.0-dev, a development version (commit 14abd9a2, 2026-11-02), not later versions. In DeerFlow, a lead AI model does the work through tool calls and, when sub-agents are switched on (the web app does this only in its Ultra mode), can hand tasks to them; a run normally ends when that model replies without asking for a tool, and plain code can also remove tool calls to bring it to a close. When a thread has an active /goal, a separate model call can judge whether the conversation shows the goal was met, though some conditions stand the goal down without that call.",
   "judgments": [
     {
       "id": "G7",
@@ -86,19 +86,19 @@
   "problems": [
     {
       "title": "web_fetch cuts page content at 4,096 characters, with no notice of the cut",
-      "plain": "Each web_fetch tool the map cites keeps at most the first 4,096 characters of the content it selects and adds no notice of that cut, so a long page can reach the model incomplete with nothing from the tool saying so. The example config uses the Jina tool, which does this. An open pull request proposes making the limit a setting.",
+      "plain": "Each web_fetch tool the map cites keeps at most the first 4,096 characters of the content it selects and adds no notice of that cut, so a long page can reach the model incomplete with nothing from the tool saying so. The example config uses the Jina tool, which does this. A pull request to make the limit a setting (#1071) was closed without being merged in November 2026. On main (86099b02) the Jina tool now adds a notice.",
       "evidence": [
         "backend/packages/harness/deerflow/community/jina_ai/tools.py:70-71",
         "backend/packages/harness/deerflow/community/tavily/tools.py:130"
       ],
       "verified": {
         "how": "re-read at pinned commit",
-        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in five rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded"
+        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in five rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded, and on 2026-12-30 for the sentences changed that day"
       },
       "upstream": {
-        "status": "fix-proposed",
+        "status": "already-tracked",
         "url": "https://github.com/bytedance/deer-flow/pull/1071",
-        "checkedAt": "2026-11-15"
+        "checkedAt": "2026-12-30"
       }
     },
     {
@@ -120,7 +120,7 @@
     },
     {
       "title": "Fifty proposed calls to one tool can force a stop, even when each call differs",
-      "plain": "Besides counting repeated sets of tool calls, the loop check counts calls by tool name in a sliding window. At the default threshold, reaching 50 proposed calls to one tool in that window triggers a stop whatever their arguments: all calls in that response are removed and a stop message is added. A setting can raise the limit per tool. An open issue reports this limit interrupting batch scientific work, and a contributor there points to that setting.",
+      "plain": "Besides counting repeated sets of tool calls, the loop check counts calls by tool name in a sliding window. At the default threshold, reaching 50 proposed calls to one tool in that window triggers a stop whatever their arguments: all calls in that response are removed and a stop message is added. A setting can raise the limit per tool. On main (86099b02) this count no longer stops a run. An issue reports this limit interrupting batch scientific work, and a contributor there points to that setting.",
       "evidence": [
         "backend/packages/harness/deerflow/agents/middlewares/loop_detection_middleware.py:699-718",
         "backend/packages/harness/deerflow/agents/middlewares/loop_detection_middleware.py:846-855",
@@ -128,7 +128,7 @@
       ],
       "verified": {
         "how": "re-read at pinned commit",
-        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in five rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded"
+        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in five rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded, and on 2026-12-30 for the sentences changed that day"
       },
       "upstream": {
         "status": "already-tracked",

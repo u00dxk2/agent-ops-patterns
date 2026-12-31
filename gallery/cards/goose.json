@@ -8,7 +8,7 @@
     "mappedAt": "2026-11-02"
   },
   "fullMapUrl": "https://u00dxk2.github.io/agent-ops-patterns/gallery/goose/",
-  "summary": "In an ordinary goose session, plain code runs a fixed list of steps around the AI model's calls, and a plain text reply with no tool request ends the turn when nothing else is set up. A goal (/goal or /grind), a recipe's checks or required output, or a plugin's stop hook can each cause more work before the turn ends.",
+  "summary": "Describes goose only at commit cfb67d72 (2 November 2026). In an ordinary goose session, plain code runs a fixed list of steps around the AI model's calls, and a plain text reply with no tool request ends the turn when nothing else is set up. A goal (/goal or /grind), a recipe's checks or required output, or a plugin's stop hook can each cause more work before the turn ends.",
   "judgments": [
     {
       "id": "G7",
@@ -23,7 +23,7 @@
       "stage": "done",
       "question": "If a review pass or check crashed or returned garbage, does the review say so?",
       "holder": "code",
-      "answer": "On goose review's default path, a failed check or per-file pass adds no findings and a warning on stderr. If the review otherwise completes, it prints the findings that pass the severity floor and exits successfully.",
+      "answer": "On goose review's default path, a failed check or per-file pass adds no findings and a warning on stderr. v1.60.0 removed goose review. If the review otherwise completes, it prints the findings that pass the severity floor and exits successfully.",
       "evidence": "crates/goose-cli/src/commands/review/orchestrator.rs:133-150"
     },
     {
@@ -112,7 +112,7 @@
     },
     {
       "title": "By default, a failed review check still exits successfully",
-      "plain": "On goose review's default path, a check or per-file pass that fails, panics or returns output that cannot be parsed adds no findings and prints a warning on stderr. If the review otherwise completes it exits successfully, with nothing on stdout or in the exit status to mark the failed check.",
+      "plain": "On goose review's default path, a check or per-file pass that fails, panics or returns output that cannot be parsed adds no findings and prints a warning on stderr. If the review otherwise completes it exits successfully, with nothing on stdout or in the exit status to mark the failed check. v1.60.0 removed the command.",
       "evidence": [
         "crates/goose-cli/src/commands/review/orchestrator.rs:124-150",
         "crates/goose-cli/src/commands/review/orchestrator.rs:353-389",
@@ -120,7 +120,7 @@
       ],
       "verified": {
         "how": "re-read at pinned commit",
-        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in four rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded"
+        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in four rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded, and on 2026-12-30 for the sentences changed that day"
       },
       "upstream": {
         "status": "not-filed",

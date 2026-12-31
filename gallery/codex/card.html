@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How OpenAI Codex decides</title>
-<meta name="description" content="The main model picks each next step and plain code carries it out, and a turn can end when the model's reply holds no tool call and nothing else asks for a follow-up, unless a Stop hook you configured sends it on. When the conversation grows too long, local compaction replaces older history with a model's summary, and remote compaction uses an opaque item from the backend.">
+<meta name="description" content="Describes OpenAI Codex only at commit a5c40924 (2 November 2026). The main model picks each next step and plain code carries it out, and a turn can end when the model's reply holds no tool call and nothing else asks for a follow-up, unless a Stop hook you configured sends it on. When the conversation grows too long, local compaction replaces older history with a model's summary, and remote compaction uses an opaque item from the backend.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agent-ops-patterns">
 <meta property="og:title" content="How OpenAI Codex decides">
-<meta property="og:description" content="The main model picks each next step and plain code carries it out, and a turn can end when the model's reply holds no tool call and nothing else asks for a follow-up, unless a Stop hook you configured sends it on. When the conversation grows too long, local compaction replaces older history with a model's summary, and remote compaction uses an opaque item from the backend.">
+<meta property="og:description" content="Describes OpenAI Codex only at commit a5c40924 (2 November 2026). The main model picks each next step and plain code carries it out, and a turn can end when the model's reply holds no tool call and nothing else asks for a follow-up, unless a Stop hook you configured sends it on. When the conversation grows too long, local compaction replaces older history with a model's summary, and remote compaction uses an opaque item from the backend.">
 <meta property="og:url" content="https://u00dxk2.github.io/agent-ops-patterns/gallery/codex/card.html">
 <link rel="canonical" href="https://u00dxk2.github.io/agent-ops-patterns/gallery/codex/card.html">
 <meta name="twitter:card" content="summary">
@@ -50,7 +50,7 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 
 <h1>How OpenAI Codex decides</h1>
 
-<p class="summary">The main model picks each next step and plain code carries it out, and a turn can end when the model's reply holds no tool call and nothing else asks for a follow-up, unless a Stop hook you configured sends it on. When the conversation grows too long, local compaction replaces older history with a model's summary, and remote compaction uses an opaque item from the backend.</p>
+<p class="summary">Describes OpenAI Codex only at commit a5c40924 (2 November 2026). The main model picks each next step and plain code carries it out, and a turn can end when the model's reply holds no tool call and nothing else asks for a follow-up, unless a Stop hook you configured sends it on. When the conversation grows too long, local compaction replaces older history with a model's summary, and remote compaction uses an opaque item from the backend.</p>
 
 <p class="meta">From <a href="https://github.com/openai/codex"><code>openai/codex</code></a> at source version <a href="https://github.com/openai/codex/tree/a5c409243744c3b99776259eea2f3a13d6af4447"><code>a5c40924</code></a>, mapped 2026-11-02. Each answer links the place in the code where that decision is made; the full map has the rest.</p>
 
@@ -120,9 +120,9 @@ ul.judgments,ol.problems{list-style:none;margin:0;padding:0}
 <ol class="problems">
 <li class="p">
   <h3>1. A long AGENTS.md near the root can crowd out the ones nearer your work</h3>
-  <p>Codex shares one budget, 32 KiB by default, across a project's AGENTS.md files, reading from the project root down to your working directory. So a long file near the root can use it up. When the budget is used up, later files, nearer your work, are not read; a file larger than what remains is cut. A pull request merged on 2026-11-04, after the commit this card read, adds warnings for files cut or skipped this way; the cut is still there.</p>
-  <p class="status">Already tracked upstream (<a href="https://github.com/openai/codex/issues/37956">#37956</a>), checked 2026-11-15.</p>
-  <p class="ev">Where: <a href="https://github.com/openai/codex/blob/a5c409243744c3b99776259eea2f3a13d6af4447/codex-rs/core/src/agents_md.rs#L145-L180" title="codex-rs/core/src/agents_md.rs:145-180"><code>agents_md.rs:145-180</code></a>, <a href="https://github.com/openai/codex/blob/a5c409243744c3b99776259eea2f3a13d6af4447/codex-rs/core/src/agents_md.rs#L68" title="codex-rs/core/src/agents_md.rs:68"><code>agents_md.rs:68</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in three rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded.</p>
+  <p>Codex shares one budget, 32 KiB by default, across a project's AGENTS.md files, reading from the project root down to your working directory. So a long file near the root can use it up. When the budget is used up, later files, nearer your work, are not read; a file larger than what remains is cut. A pull request merged on 2026-11-04, after the commit this card read, adds warnings for files cut or skipped this way; the linked issue was closed in December 2026, and release 0.180.0 still cuts.</p>
+  <p class="status">Already tracked upstream (<a href="https://github.com/openai/codex/issues/37956">#37956</a>), checked 2026-12-30.</p>
+  <p class="ev">Where: <a href="https://github.com/openai/codex/blob/a5c409243744c3b99776259eea2f3a13d6af4447/codex-rs/core/src/agents_md.rs#L145-L180" title="codex-rs/core/src/agents_md.rs:145-180"><code>agents_md.rs:145-180</code></a>, <a href="https://github.com/openai/codex/blob/a5c409243744c3b99776259eea2f3a13d6af4447/codex-rs/core/src/agents_md.rs#L68" title="codex-rs/core/src/agents_md.rs:68"><code>agents_md.rs:68</code></a>. How we checked: the code was re-read at the source version named above; the sentences were checked by an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in three rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded, and on 2026-12-30 for the sentences changed that day.</p>
 </li>
 <li class="p">
   <h3>2. An interrupted command's output can be missing from the model's result</h3>

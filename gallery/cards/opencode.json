@@ -8,14 +8,14 @@
     "mappedAt": "2026-10-24"
   },
   "fullMapUrl": "https://u00dxk2.github.io/agent-ops-patterns/gallery/opencode/",
-  "summary": "In opencode, the AI model chooses each next step, and a step normally ends the turn when it calls no local tool; plain code checks its tool calls, decides when older history is summarised, and decides from the agent's and session's rules whether an action runs, waits for you, or is refused. Nothing reads the final answer to check the work, and unless an agent sets a step limit, nothing caps how many steps a run takes.",
+  "summary": "Describes opencode only at commit 0093fe57 (24 October 2026). In opencode, the AI model chooses each next step, and a step normally ends the turn when it calls no local tool; plain code checks its tool calls, decides when older history is summarised, and decides from the agent's and session's rules whether an action runs, waits for you, or is refused. Nothing reads the final answer to check the work, and unless an agent sets a step limit, nothing caps how many steps a run takes.",
   "judgments": [
     {
       "id": "D1",
       "stage": "gatekeeping",
       "question": "Does an action run, wait for a person, or get refused?",
       "holder": "code",
-      "answer": "Code merges the agent's rules with the session's rules; if the last matching rule for any resource is a deny, the action is refused. Otherwise the project's saved approvals are added, anything no rule matches waits for a person, and plugin hooks may still change the result.",
+      "answer": "Code merges the agent's rules with the session's rules; if the last matching rule for any resource is a deny, the action is refused. Otherwise the project's saved approvals are added, anything no rule matches waits for a person, and plugin hooks may still change the result. In v2.7.0 an organisation's policy can also refuse an action or make it wait for a person.",
       "evidence": "packages/core/src/permission.ts:160-176"
     },
     {
@@ -23,7 +23,7 @@
       "stage": "gatekeeping",
       "question": "In the terminal interface, who answers a request that waits for a person?",
       "holder": "human",
-      "answer": "You do: Allow once, Always allow (when the request offers it) or Reject. If the interface was started with --auto, --yolo or --dangerously-skip-permissions, or set to auto-accept, code answers \"once\" for you and no prompt is shown.",
+      "answer": "You do: Allow once, Always allow (when the request offers it) or Reject. If the interface was started with --auto, --yolo or --dangerously-skip-permissions, or set to auto-accept, code answers \"once\" for you and no prompt is shown. In v2.7.0 you are still asked where an organisation's policy requires it.",
       "evidence": "packages/tui/src/routes/session/permission.tsx:113-266"
     },
     {
@@ -31,7 +31,7 @@
       "stage": "gatekeeping",
       "question": "In a headless opencode run, what happens to a request that would ask a person?",
       "holder": "code",
-      "answer": "Code answers every such request in the run's own sessions. Without --auto it refuses with a message telling the model nobody can approve, and the model carries on (in the older compatibility mode the run stops instead); with --auto it allows each one once.",
+      "answer": "Code answers every such request in the run's own sessions. Without --auto it refuses with a message telling the model nobody can approve, and the model carries on (in the older compatibility mode the run stops instead); with --auto it allows each one once. In v2.7.0 --auto refuses requests an organisation's policy says a person must answer.",
       "evidence": "packages/cli/src/run/noninteractive.ts:158-186"
     },
     {

@@ -8,14 +8,14 @@
     "mappedAt": "2026-11-02"
   },
   "fullMapUrl": "https://u00dxk2.github.io/agent-ops-patterns/gallery/cline/",
-  "summary": "In an ordinary Cline session, plain code runs the work and sets its limits, and the AI model decides when the task is done. By default the model also writes the summary that replaces older history, and in interactive command-line plan mode it decides when to start acting on the plan.",
+  "summary": "Describes Cline just after v4.1.26 and CLI 3.0.74 (commit d19f176b, 2026-11-02), not later versions. In an ordinary Cline session, plain code runs the work and sets its limits, and the AI model decides when the task is done. By default the model also writes the summary that replaces older history, and in interactive command-line plan mode it decides when to start acting on the plan.",
   "judgments": [
     {
       "id": "D4",
       "stage": "gatekeeping",
       "question": "On the command line, do tool calls run without asking you?",
       "holder": "code",
-      "answer": "By default, yes. At startup code sets one policy for all tools from the --auto-approve or --yolo flag if given, else your saved setting, else on, so out of the box tool calls run without asking, in ordinary sessions as well as yolo mode.",
+      "answer": "By default, yes. At startup code sets one policy for all tools from the --auto-approve or --yolo flag if given, else your saved setting, else on, so out of the box tool calls run without asking, in ordinary sessions as well as yolo mode. In CLI 3.0.77 a normal session also needs the folder to be trusted, or CLINE_TRUST_WORKSPACE=1.",
       "evidence": "apps/cli/src/main.ts:885-895"
     },
     {
@@ -96,7 +96,7 @@
     },
     {
       "title": "A file edit that timed out can still be written",
-      "plain": "File edits are given a time limit, but reaching it only tells the model the edit failed; the edit itself is not stopped. So the model can be told an edit timed out while the change still lands in the file. An open report in Cline's tracker describes the same outcome in VS Code: a timeout reported after the write had landed.",
+      "plain": "File edits are given a time limit, but reaching it only tells the model the edit failed; the edit itself is not stopped. So the model can be told an edit timed out while the change still lands in the file. A report in Cline's tracker, closed as not planned in November 2026, describes the same outcome in VS Code: a timeout reported after the write had landed.",
       "evidence": [
         "sdk/packages/core/src/extensions/tools/definitions.ts:745-749",
         "sdk/packages/core/src/extensions/tools/helpers.ts:49-60",
@@ -104,12 +104,12 @@
       ],
       "verified": {
         "how": "re-read at pinned commit",
-        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in four rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded"
+        "claimsPass": "an independent AI reviewer from another company (OpenAI Codex, read-only) on 2026-11-08, in four rounds; each sentence it questioned was narrowed, removed or kept with the reason recorded, and on 2026-12-30 for the sentences changed that day"
       },
       "upstream": {
         "status": "already-tracked",
         "url": "https://github.com/cline/cline/issues/13267",
-        "checkedAt": "2026-11-15"
+        "checkedAt": "2026-12-30"
       }
     },
     {
