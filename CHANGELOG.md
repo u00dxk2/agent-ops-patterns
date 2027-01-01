@@ -2,6 +2,14 @@
 
 Changes that matter to anyone who vendors a file from this repo. Each entry names the files to re-pull.
 
+## 2027-01-01
+
+### New titles and descriptions on the OpenHands and Codex maps
+
+**Re-pull:** `gallery/openhands/index.html` and `gallery/codex/index.html`.
+
+The page title and the description that search engines and link previews show now say what each map holds. No card, count, commit or date on either map changed.
+
 ## 2026-12-31
 
 ### Corrections to the AnythingLLM, Cline, pi, LangChain and agno maps
